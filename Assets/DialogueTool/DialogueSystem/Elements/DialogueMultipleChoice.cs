@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using DialogueSystem.Elements;
 using DialogueSystem.ElementUtility;
 using DialogueSystem.Enumerators;
@@ -5,33 +6,44 @@ using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public class DialogueMultipleChoice : DialogueNode
+internal class DialogueMultipleChoice : DialogueNode
 {
+    private readonly Dictionary<ChoiceSaveData, TextField> _choiceTextField =
+        new Dictionary<ChoiceSaveData, TextField>();
+
     public override void Initialize(DialogueData data, DSGraphView graphView)
     {
         base.Initialize(data, graphView);
         DialogueType = DialogueType.MultiChoice;
         if (Choices.Count == 0)
         {
-            ChoiceSaveData choiceData = new ChoiceSaveData
-            {
-                Text = "new Choice"
-            };
-            Choices.Add(choiceData);
+            Choices.Add(CreateNewChoiceData());
         }
+    }
+
+    private ChoiceSaveData CreateNewChoiceData()
+    {
+        return new ChoiceSaveData
+        {
+            LocalisedChoiceTexts = new List<LocalisedDialogueData>
+            {
+                new LocalisedDialogueData
+                {
+                    Language = GraphView.ActiveLanguage,
+                    Text = "new Choice"
+                }
+            }
+        };
     }
 
     public override void Draw()
     {
+        _choiceTextField.Clear();
         base.Draw();
 
         Button addChoiceButton = DialogueElementUtility.CreateButton("Add Choice", () =>
         {
-            Debug.Log("Create");
-            ChoiceSaveData choiceData = new ChoiceSaveData()
-            {
-                Text = "new Choice"
-            };
+            ChoiceSaveData choiceData = CreateNewChoiceData();
             Choices.Add(choiceData);
 
             Port choicePort = CreateChoicePort(choiceData);
@@ -63,14 +75,23 @@ public class DialogueMultipleChoice : DialogueNode
             }
 
             Choices.Remove(choiceData);
+            _choiceTextField.Remove(choiceData);
             outputContainer.Remove(choicePort);
             GraphView.SaveChanges();
         });
+        choiceData.LocalisedChoiceTexts ??= new List<LocalisedDialogueData>();
+        var entry = GetOrCreateEntry(choiceData.LocalisedChoiceTexts, _currentLanguage);
+        string currentText = string.IsNullOrEmpty(entry.Text) ? "new Choice" : entry.Text;
+
+
         TextField choiceText =
-            DialogueElementUtility.CreateTextField(choiceData.Text, evt =>
+            DialogueElementUtility.CreateTextField(currentText, evt =>
             {
-                choiceData.Text = evt.newValue;
+                GetOrCreateEntry(choiceData.LocalisedChoiceTexts, _currentLanguage).Text = evt.newValue;
             });
+        
+        _choiceTextField[choiceData] = choiceText;
+        
         choicePort.Add(deleteChoiceButton);
         choicePort.Add(choiceText);
         return choicePort;

@@ -14,7 +14,7 @@ using PopupWindow = UnityEditor.PopupWindow;
 using DialogueSystem.Enumerators;
 using UnityEngine.Rendering;
 
-public partial class DialogueWindow
+internal partial class DialogueWindow
 {
     EditorToolbarButton addCharacterButton;
     private TextField textName;

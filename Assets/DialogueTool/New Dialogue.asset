@@ -14,6 +14,44 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <FileName>k__BackingField: 
   <sceneData>k__BackingField:
-  - {fileID: 0}
-  - {fileID: 0}
-  <languageData>k__BackingField: []
+  - {fileID: 6846784293239870804}
+  <languageData>k__BackingField:
+  - LanguageName: English
+  - LanguageName: German
+--- !u!114 &6846784293239870804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b752f8a7f015c94dbaed26c60c52e8f, type: 3}
+  m_Name: Scene1
+  m_EditorClassIdentifier: 
+  <ID>k__BackingField: 
+  <SceneName>k__BackingField: Scene1
+  <CharacterList>k__BackingField:
+  - <Name>k__BackingField: werfsdfs
+    <Colour>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
+  - <Name>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+  - <Name>k__BackingField: dfsdf
+    <Colour>k__BackingField: {r: 0.3167974, g: 0.016420428, b: 0.38679248, a: 1}
+  <DialogueList>k__BackingField:
+  - <ID>k__BackingField: 7362fdd0-34e3-46d2-a367-878d000c7748
+    <Name>k__BackingField: werfsdfs
+    <Choices>k__BackingField:
+    - <NodeId>k__BackingField: 867ec33b-8266-4428-ac5f-822e2654e769
+    <Colour>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
+    <Type>k__BackingField: 0
+    <Position>k__BackingField: {x: -167, y: 200, z: 0}
+  - <ID>k__BackingField: 867ec33b-8266-4428-ac5f-822e2654e769
+    <Name>k__BackingField: dfsdf
+    <Choices>k__BackingField:
+    - <NodeId>k__BackingField: 
+    <Colour>k__BackingField: {r: 0.3167974, g: 0.016420428, b: 0.38679248, a: 1}
+    <Type>k__BackingField: 0
+    <Position>k__BackingField: {x: 200, y: 200, z: 0}
+  <OldNodeNames>k__BackingField: []

@@ -4,7 +4,7 @@ using UnityEditor.UIElements;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-public partial class DialogueWindow
+internal partial class DialogueWindow
 {
     private ToolbarMenu _languageMenu;
     private VisualElement _popupOverlay;
@@ -86,18 +86,20 @@ public partial class DialogueWindow
 
     private void DisplayLanguages()
     {
-        if(masterDialogueDataObject == null ||masterDialogueDataObject.languageData == null || _languageMenu ==  null ) return;
-       
+        if (masterDialogueDataObject == null || masterDialogueDataObject.languageData == null ||
+            _languageMenu == null) return;
+
         _languageMenu.menu.MenuItems().Clear();
-        foreach (string language in masterDialogueDataObject.languageData.Select(lang => lang.LanguageName))
+        foreach (var language in masterDialogueDataObject.languageData)
         {
-            _languageMenu.menu.AppendAction(language,
+            string langName = language.LanguageName;
+            _languageMenu.menu.AppendAction(langName,
                 action =>
                 {
-                    _currentSelectedLanguage = language;
+                    _currentSelectedLanguage = langName;
                     SelectLanguage();
                 },
-                action => _currentSelectedLanguage == language
+                action => _currentSelectedLanguage == langName
                     ? DropdownMenuAction.Status.Checked
                     : DropdownMenuAction.Status.Normal
             );
@@ -105,6 +107,11 @@ public partial class DialogueWindow
 
         _languageMenu.menu.allowDuplicateNames = false;
         _languageMenu.menu.AppendSeparator();
+        _languageMenu.menu.AppendAction("All Languages", action =>
+        {
+            _currentSelectedLanguage = "All";
+            SelectLanguage();
+        });
         _languageMenu.menu.AppendAction("Add Language", menuEvent => { SetPopupVisibility(true); });
         _languageMenu.menu.AppendAction("Delete", action => { DeleteLanguage(); },
             action => _currentSelectedLanguage == null
@@ -114,13 +121,20 @@ public partial class DialogueWindow
 
     private void SelectLanguage()
     {
-        _languageMenu.text = string.IsNullOrEmpty(_currentSelectedLanguage) ? "Language" : _currentSelectedLanguage;
-        Debug.Log("selected language: " + _currentSelectedLanguage);
+        if (_currentSelectedLanguage == "All")
+            _languageMenu.text = "ALl Languages";
+        else if (string.IsNullOrEmpty(_currentSelectedLanguage))
+            _languageMenu.text = "Language";
+        else
+            _languageMenu.text = _currentSelectedLanguage;
+
+        _graphView.SwitchLanguage(_currentSelectedLanguage);
     }
 
     private void DeleteLanguage()
     {
-        var selected = masterDialogueDataObject.languageData.FirstOrDefault(lang => lang.LanguageName == _currentSelectedLanguage);
+        var selected =
+            masterDialogueDataObject.languageData.FirstOrDefault(lang => lang.LanguageName == _currentSelectedLanguage);
 
         if (selected != null)
         {

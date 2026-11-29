@@ -8,7 +8,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UIElements;
 
-public partial class DialogueWindow : EditorWindow
+internal partial class DialogueWindow : EditorWindow
 {
     private VisualElement _sceneColumn;
     private VisualElement _graphColumn;
@@ -94,6 +94,24 @@ public partial class DialogueWindow : EditorWindow
 
         CreateNewLanguageMenuPopup();
         LanguageDropDown();
+
+        CreateSaveButton();
+    }
+
+    private void CreateSaveButton()
+    {
+        var saveButton = new ToolbarButton
+        {
+            text = "save",
+            style =
+            {
+                justifyContent = Justify.FlexEnd,
+                alignItems = Align.Center,
+                marginLeft = StyleKeyword.Auto,
+                width = 100
+            }
+        };
+        _tools.Add(saveButton);
     }
 
 

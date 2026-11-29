@@ -1,17 +1,26 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using DialogueSystem.Elements;
 using DialogueSystem.Enumerators;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor;
 
-public partial class DialogueWindow
+internal partial class DialogueWindow
 {
     private void AddGraph()
     {
         _graphView = new DSGraphView();
         _graphView.name = "graphView";
 
+        _graphView.GetLanguagesCallback = () =>
+        {
+            if(masterDialogueDataObject ==  null|| masterDialogueDataObject.languageData == null)
+                return new List<string>();
+            return masterDialogueDataObject.languageData.Select(l => l.LanguageName).ToList();
+        };
+        
         _graphColumn.Add(_graphView);
 
         _graphView.StretchToParentSize();
@@ -21,6 +30,7 @@ public partial class DialogueWindow
     {
         var newDialogue = new DialogueData
         {
+            ID = Guid.NewGuid().ToString(),
             Name = _selectedSceneData.CharacterList[index].Name,
             DialogueText = null,
             Colour = _selectedSceneData.CharacterList[index].Colour,
@@ -48,5 +58,6 @@ public partial class DialogueWindow
         {
             _graphView.CreateNode(dialogue);
         }
+        _graphView.LoadConnections();
     }
 }

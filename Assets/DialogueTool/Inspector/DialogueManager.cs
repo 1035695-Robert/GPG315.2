@@ -1,0 +1,46 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace DialogueTool.Inspector
+{
+    public class DialogueManager
+    {
+        private static int _index;
+        public static string CurrentLanguage { get; private set; } = "English";
+
+        public static void DisplayDialogue(SceneData data)
+        {
+            var (charName, conversation) = NextLine(data);
+            Debug.Log($"{charName} : {conversation}");
+        }
+
+        private static (string name, string conversation) NextLine(SceneData data)
+        {
+            for (int i = 0; i < data.DialogueList.Count; i++)
+            {
+                if (i == _index)
+                {
+                    string name = data.DialogueList[i].Name;
+                    string conversation =GetLocalisatedText(data.DialogueList[i].DialogueText, CurrentLanguage);
+                    _index++;
+                    Debug.Log(conversation + name + "test");
+                    return (name, conversation);
+                }
+            }
+
+            Debug.Log("nothing");
+            return (null, null);
+        }
+
+        private static string GetLocalisatedText(List<LocalisedDialogueData> list,  string language)
+        {
+            if(list == null || list.Count == 0) return string.Empty;
+
+            var entry = list.Find(x => x.Language == language);
+            if(entry != null && !string.IsNullOrEmpty(entry.Text))
+                return entry.Text;
+            
+            return list[0].Text ?? string.Empty;
+        }
+    }
+}

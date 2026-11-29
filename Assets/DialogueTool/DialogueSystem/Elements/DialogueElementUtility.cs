@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 namespace DialogueSystem.ElementUtility
 {
     using Elements;
-    public static class DialogueElementUtility
+    internal static class DialogueElementUtility
     {
         public static Button CreateButton(string text, Action onClick = null)
         {
@@ -40,6 +40,7 @@ namespace DialogueSystem.ElementUtility
             TextField textField = new TextField()
             {
                 value = value,
+                
             };
             if (onValueChange != null)
             {
@@ -53,8 +54,8 @@ namespace DialogueSystem.ElementUtility
             EventCallback<ChangeEvent<string>> onValueChange = null)
         {
             TextField textArea = CreateTextField(value, onValueChange);
-
             textArea.multiline = true;
+            textArea.style.maxWidth = 300;
 
             return textArea;
         }

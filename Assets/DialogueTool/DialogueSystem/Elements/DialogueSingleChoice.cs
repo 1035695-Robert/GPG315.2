@@ -1,37 +1,38 @@
+using System.Collections.Generic;
 using DialogueSystem.Elements;
 using DialogueSystem.ElementUtility;
 using DialogueSystem.Enumerators;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
-public class DialogueSingleChoice : DialogueNode
+internal class DialogueSingleChoice : DialogueNode
 {
-  public override void Initialize(DialogueData data, DSGraphView graphView)
-  {
-    base.Initialize(data, graphView);
-    DialogueType = DialogueType.SingleChoice;
-   
-    if(Choices.Count == 0)
+    public override void Initialize(DialogueData data, DSGraphView graphView)
     {
-      ChoiceSaveData saveData = new ChoiceSaveData
-      {
-        Text = "Next Dialogue"
-      };
-      Choices.Add(saveData);
-    }
-    
-    
-  }
+        base.Initialize(data, graphView);
+        DialogueType = DialogueType.SingleChoice;
 
-  public override void Draw()
-  {
-    base.Draw();
-    foreach (ChoiceSaveData choice in Choices)
-    {
-      Port choicePort = this.CreatePort(choice.Text);
-      choicePort.userData = choice;
-      outputContainer.Add(choicePort);
+        if (Choices.Count == 0)
+        {
+            ChoiceSaveData saveData = new ChoiceSaveData
+            {
+                LocalisedChoiceTexts = new List<LocalisedDialogueData>()
+            };
+            
+            Choices.Add(saveData);
+        }
     }
-    RefreshExpandedState();
-  }
+
+    public override void Draw()
+    {
+        base.Draw();
+        foreach (ChoiceSaveData choice in Choices)
+        {
+            Port choicePort = this.CreatePort("Next Dialogue");
+            choicePort.userData = choice;
+            outputContainer.Add(choicePort);
+        }
+
+        RefreshExpandedState();
+    }
 }

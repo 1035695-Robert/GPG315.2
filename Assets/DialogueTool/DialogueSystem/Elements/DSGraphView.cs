@@ -1,12 +1,15 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using DialogueSystem.Elements;
 using UnityEditor;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UIElements;
 using DialogueSystem.Enumerators;
+using Edge = UnityEditor.Experimental.GraphView.Edge;
 
-public class DSGraphView : GraphView
+internal class DSGraphView : GraphView
 {
     private MiniMap miniMap;
     public SceneData _currentSceneData;
@@ -20,6 +23,8 @@ public class DSGraphView : GraphView
         //AddMiniMapStyles();
         onGraphVeiwChange();
     }
+
+    public string ActiveLanguage { get; private set;}
 
 
     public override List<Port> GetCompatiblePorts(Port startPort, NodeAdapter nodeAdapter)
@@ -99,7 +104,6 @@ public class DSGraphView : GraphView
     {
         graphViewChanged = (changes) =>
         {
-            Debug.Log("change");
             if (_currentSceneData == null) return changes;
             if (changes.edgesToCreate != null)
             {
@@ -142,6 +146,7 @@ public class DSGraphView : GraphView
             return changes;
         };
     }
+    
 
     public void SaveChanges()
     {
@@ -153,5 +158,52 @@ public class DSGraphView : GraphView
     {
         _currentSceneData = null;
         DeleteElements(graphElements.ToList());
+    }
+
+    public void LoadConnections()
+    {
+        List<DialogueNode> allNodes = nodes.ToList().OfType<DialogueNode>().ToList();
+        Dictionary<string, DialogueNode> nodeLookup = allNodes.ToDictionary(node =>  node.ID);
+        foreach (DialogueNode node in allNodes)
+        {
+            foreach (Port outputPort in node.outputContainer.Children().OfType<Port>())
+            {
+                if (outputPort.userData is ChoiceSaveData choiceData && !string.IsNullOrEmpty(choiceData.NodeId))
+                {
+                    if (nodeLookup.TryGetValue(choiceData.NodeId, out DialogueNode nextNode))
+                    {
+                        Port input = nextNode.inputContainer.Children().OfType<Port>().FirstOrDefault();
+ 
+
+                        if (input != null)
+                        {
+                            Edge edge = outputPort.ConnectTo(input);
+                            AddElement(edge);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    
+
+    public void SwitchLanguage(string languageKey)
+    {
+        ActiveLanguage = languageKey;
+        graphElements.ForEach(element =>
+        {
+            if (element is DialogueNode node)
+            {
+                node.SwitchLanguage(ActiveLanguage);
+            }
+        });
+    }
+
+    public Func<List<string>> GetLanguagesCallback;
+
+    public List<string> GetAllLanguages()
+    {
+        var languages = GetLanguagesCallback?.Invoke();
+        return languages ?? new List<string>();
     }
 }

@@ -12,9 +12,9 @@ namespace DialogueSystem.Elements
     using ElementUtility;
 
     [Serializable]
-    public class DialogueNode : Node
+    internal class DialogueNode : Node
     {
-        public DialogueData Data {get;set;}
+        public DialogueData Data { get; set; }
         public string ID { get; set; }
         private string CharacterName { get; set; }
         public List<ChoiceSaveData> Choices { get; set; }
@@ -23,6 +23,10 @@ namespace DialogueSystem.Elements
         public DialogueType DialogueType { get; set; }
         public Color Colour { get; set; }
 
+
+        protected string _currentLanguage = "Default";
+        private Foldout _foldout;
+        private HelpBox _warning;
 
         private StyleSheet _styleSheet;
         public Image ImageProfile;
@@ -37,10 +41,24 @@ namespace DialogueSystem.Elements
             CharacterName = Data.Name;
             Colour = Data.Colour;
             DialogueType = Data.Type;
-            Choices = Data.Choices ?? new List<ChoiceSaveData>();
-            Text = "add Text.";
+            Choices = Data.Choices ??= new List<ChoiceSaveData>();
 
+            data.DialogueText ??= new List<LocalisedDialogueData>();
+            SwitchLanguage(GraphView.ActiveLanguage);
             SetPosition(new Rect(Data.Position, Vector2.zero));
+        }
+
+
+        protected LocalisedDialogueData GetOrCreateEntry(List<LocalisedDialogueData> list, string language)
+        {
+            var entry = list.Find(x => x.Language == language);
+            if (entry == null)
+            {
+                entry = new LocalisedDialogueData { Language = language, Text = "" };
+                list.Add(entry);
+            }
+
+            return entry;
         }
 
         public virtual void Draw()
@@ -100,22 +118,104 @@ namespace DialogueSystem.Elements
         }
 
 
+        private VisualElement _dialogueContainer;
+
         private void TextFieldContainer()
         {
             VisualElement customContainer = new VisualElement();
-            Foldout foldout = DialogueElementUtility.CreateFoldout("Dialogue Text");
-            TextField textfield = new TextField()
+            _foldout = DialogueElementUtility.CreateFoldout("Dialogue Text");
+
+            _dialogueContainer = new VisualElement();
+            _warning = new HelpBox("Create new Language to start creating dialogue text", HelpBoxMessageType.Warning)
             {
-                value = Text,
-                multiline = true,
                 style =
                 {
-                    height = 50,
+                    display = DisplayStyle.None,
+                    maxWidth = 250
                 }
             };
-            foldout.Add(textfield);
-            customContainer.Add(foldout);
+            var warningLabel = _warning.Q<Label>("unity-help-box__label");
+            if (warningLabel != null)
+            {
+                warningLabel.style.whiteSpace = WhiteSpace.Normal;
+                warningLabel.style.flexShrink = 1;
+            }
+
+            _foldout.Add(_warning);
+
+            RefreshDialogueField();
+
+            _foldout.Add((_dialogueContainer));
+            customContainer.Add(_foldout);
             extensionContainer.Add(customContainer);
+        }
+
+        public void SwitchLanguage(string newLanguage)
+        {
+            _currentLanguage = newLanguage;
+            RefreshDialogueField();
+        }
+
+        private void RefreshDialogueField()
+        {
+            if (_dialogueContainer == null)
+            {
+                return;
+            }
+
+            _dialogueContainer.Clear();
+
+            if (string.IsNullOrEmpty(_currentLanguage) || _currentLanguage == "Default")
+            {
+                _warning.style.display = DisplayStyle.Flex;
+                return;
+            }
+
+            List<string> LanguageToShow = _currentLanguage == "All"
+                ? GraphView.GetAllLanguages()
+                : new List<string> { _currentLanguage };
+
+            if (LanguageToShow.Count == 0)
+            {
+                _warning.style.display = DisplayStyle.Flex;
+                return;
+            }
+
+            foreach (var language in LanguageToShow)
+            {
+                var entry = GetOrCreateEntry(Data.DialogueText, language);
+                string currentValue = string.IsNullOrEmpty(entry.Text) ? "add text." : entry.Text;
+                TextField textField = new TextField()
+                {
+                    value = currentValue,
+                    multiline = true,
+                    style =
+                    {
+                        height = 50,
+                    }
+                };
+
+                textField.RegisterValueChangedCallback(evt =>
+                {
+                    Text = evt.newValue;
+                    GetOrCreateEntry(Data.DialogueText, language).Text = evt.newValue;
+                });
+
+                if (_currentLanguage == "All")
+                {
+                    _foldout.text = "All Dialogue";
+                    Foldout languageFoldout = DialogueElementUtility.CreateFoldout(language);
+                    languageFoldout.Add(textField);
+                    _dialogueContainer.Add(languageFoldout);
+                }
+                else
+                {
+                    _foldout.text = language + " Dialogue";
+                    _dialogueContainer.Add(textField);
+                }
+
+                _warning.style.display = DisplayStyle.None;
+            }
         }
     }
 }

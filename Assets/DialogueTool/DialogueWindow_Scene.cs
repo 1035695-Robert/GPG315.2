@@ -11,7 +11,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.UIElements;
 
 
-public partial class DialogueWindow
+internal partial class DialogueWindow
 {
     TextField selectableLabel;
     private bool isCharacterListCreated;
