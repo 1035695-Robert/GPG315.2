@@ -2,11 +2,13 @@ using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.Experimental.GraphView;
+using UnityEditor.UIElements;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UIElements;
 
 
-namespace DialogueSystem.Elements
+namespace Dialogue_System.Elements
 {
     using Enumerators;
     using ElementUtility;
@@ -22,6 +24,8 @@ namespace DialogueSystem.Elements
         public Texture2D ProfileIcon { get; set; }
         public DialogueType DialogueType { get; set; }
         public Color Colour { get; set; }
+
+        public Sprite characterSprite { get; set; }
 
 
         protected string _currentLanguage = "Default";
@@ -46,11 +50,19 @@ namespace DialogueSystem.Elements
             data.DialogueText ??= new List<LocalisedDialogueData>();
             SwitchLanguage(GraphView.ActiveLanguage);
             SetPosition(new Rect(Data.Position, Vector2.zero));
+
+            elementTypeColor = Colour;
+            showInMiniMap = true;
         }
 
 
         protected LocalisedDialogueData GetOrCreateEntry(List<LocalisedDialogueData> list, string language)
         {
+            if (string.IsNullOrEmpty(language) || language == "All")
+            {
+                return null;
+            }
+
             var entry = list.Find(x => x.Language == language);
             if (entry == null)
             {
@@ -97,14 +109,38 @@ namespace DialogueSystem.Elements
                     backgroundColor = Color.black
                 }
             };
+            ObjectField objectField = DialogueElementUtility.CreateObjectField(characterSprite, typeof(Sprite), evt =>
+                {
+                    characterSprite = evt.newValue as Sprite;
+                    imageSlot.style.backgroundImage = characterSprite != null
+                        ? new StyleBackground(characterSprite)
+                        : new StyleBackground(StyleKeyword.None);
+                }
+            );
+
             container.Add(imageSlot);
             TextContainer = new VisualElement
             {
-                style = { flexGrow = 1 }
+                style =
+                {
+                    marginTop = 5,
+                    marginBottom = 5,
+                    flexGrow = 1,
+                    // justifyContent = Justify.Center,
+                    // alignItems = Align.Center,
+                }
             };
-            var nameTextField = DialogueElementUtility.CreateTextField(CharacterName);
 
-            TextContainer.Add(nameTextField);
+            var label = new Label
+            {
+                text = CharacterName,
+                style =
+                {
+                    backgroundColor = new StyleColor(new Color(0, 0, 0, 0.5f))
+                }
+            };
+
+            TextContainer.Add(label);
             container.Add(TextContainer);
 
             titleContainer.Insert(1, container);
@@ -150,7 +186,7 @@ namespace DialogueSystem.Elements
             extensionContainer.Add(customContainer);
         }
 
-        public void SwitchLanguage(string newLanguage)
+        public virtual void SwitchLanguage(string newLanguage)
         {
             _currentLanguage = newLanguage;
             RefreshDialogueField();

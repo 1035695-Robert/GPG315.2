@@ -8,13 +8,13 @@ namespace DialogueTool.Inspector
         private static int _index;
         public static string CurrentLanguage { get; private set; } = "English";
 
-        public static void DisplayDialogue(SceneData data)
+        public static void DisplayDialogue(Scene data)
         {
             var (charName, conversation) = NextLine(data);
             Debug.Log($"{charName} : {conversation}");
         }
 
-        private static (string name, string conversation) NextLine(SceneData data)
+        private static (string name, string conversation) NextLine(Scene data)
         {
             for (int i = 0; i < data.DialogueList.Count; i++)
             {

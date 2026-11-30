@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DialogueSystem.Elements;
+using Dialogue_System.Elements;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEditor.Toolbars;
@@ -11,7 +11,7 @@ using UnityEngine.Experimental.Audio;
 using UnityEngine.InputSystem;
 using UnityEngine.UIElements;
 using PopupWindow = UnityEditor.PopupWindow;
-using DialogueSystem.Enumerators;
+using Dialogue_System.Enumerators;
 using UnityEngine.Rendering;
 
 internal partial class DialogueWindow
@@ -94,7 +94,22 @@ internal partial class DialogueWindow
                 };
 
                 charDropdown.Add(colourField);
-
+                var spriteSheetField = new ObjectField("Sprite Sheet")
+                {
+                    name = "character-spritesheet-field",
+                    objectType = typeof(Texture2D),
+                    allowSceneObjects = false,
+                    style =
+                    {
+                        flexDirection = FlexDirection.Column,
+                        flexGrow = 1,
+                        marginRight = 4,
+                        alignContent = Align.FlexStart
+                    },
+                };
+                
+                charDropdown.Add(spriteSheetField);
+                
                 var addNode = (new Button()
                 {                    
                     name = "add-node",
@@ -117,10 +132,10 @@ internal partial class DialogueWindow
                 var button = element.Q<Button>("add-node");
                 
                
-                if (index < _selectedSceneData.CharacterList.Count && _selectedSceneData.CharacterList[index] != null)
+                if (index < _selectedScene.CharacterList.Count && _selectedScene.CharacterList[index] != null)
                 {
                     
-                    var character = _selectedSceneData.CharacterList[index];
+                    var character = _selectedScene.CharacterList[index];
                     
                     foldout.text = string.IsNullOrEmpty(character.Name)
                         ? "Character"
@@ -166,13 +181,13 @@ internal partial class DialogueWindow
             }
         };
 
-        if (_selectedSceneData == null)
+        if (_selectedScene == null)
         {
             _charListView.style.display =  DisplayStyle.None;
             return _charListView;
         }
 
-        _charListView.itemsSource = _selectedSceneData.CharacterList;
+        _charListView.itemsSource = _selectedScene.CharacterList;
         _charListView.style.display =  DisplayStyle.Flex;
         
         return _charListView;
@@ -220,20 +235,20 @@ internal partial class DialogueWindow
 
     private void DeleteCharacter(CharacterData targetChar)
     {
-       _selectedSceneData.CharacterList.Remove(targetChar);
+       _selectedScene.CharacterList.Remove(targetChar);
        RefreshCharacter();
     }
 
 
     private void AddCharacter()
     {
-        if (_selectedSceneData == null) return;
+        if (_selectedScene == null) return;
 
-        _selectedSceneData.CharacterList.Add(new CharacterData());
+        _selectedScene.CharacterList.Add(new CharacterData());
 
         RefreshCharacter();
 
-        int index = _selectedSceneData.CharacterList.Count - 1;
+        int index = _selectedScene.CharacterList.Count - 1;
         _charListView.selectedIndex = index;
         _charListView.ScrollToItem(index);
     }
@@ -244,10 +259,10 @@ internal partial class DialogueWindow
 
     private void RefreshCharacter()
     {
-        if (_selectedSceneData == null) return;
+        if (_selectedScene == null) return;
         
-        _selectedSceneData.CharacterList??= new List<CharacterData>();
-        _charListView.itemsSource = _selectedSceneData.CharacterList;
+        _selectedScene.CharacterList??= new List<CharacterData>();
+        _charListView.itemsSource = _selectedScene.CharacterList;
         _charListView.style.display =  DisplayStyle.Flex;
         _charListView.Rebuild();
     }

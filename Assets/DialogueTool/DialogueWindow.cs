@@ -28,7 +28,7 @@ internal partial class DialogueWindow : EditorWindow
     [FormerlySerializedAs("masterDialogueObject")] [SerializeField] private MasterDialogueData masterDialogueDataObject;
     private SerializedObject _serializedObject;
 
-    private SceneData _selectedSceneData;
+    private Scene _selectedScene;
 
 
     [OnOpenAsset]
@@ -52,7 +52,7 @@ internal partial class DialogueWindow : EditorWindow
     private void ShowWindow(MasterDialogueData asset)
     {
         masterDialogueDataObject = asset;
-        _selectedSceneData = null;
+        _selectedScene = null;
         _graphView?.ClearGraph();
 
         if (_sceneListView != null && masterDialogueDataObject != null)

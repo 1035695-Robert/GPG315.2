@@ -3,7 +3,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-public class CreateUtility : MonoBehaviour
+public class CreateUtility 
 {
 //help from "VR with Andrew' video on "A Custom Prefab Hierarchy Menu in Unity"
 //creates a gameobject that attaches the dialogueScript this allows it to use the dialogue

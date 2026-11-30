@@ -1,6 +1,6 @@
 using System;using UnityEngine;
 
-namespace DialogueSystem.Enumerators
+namespace Dialogue_System.Enumerators
 {
     
 

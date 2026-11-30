@@ -1,11 +1,13 @@
 using System;
-using DialogueSystem.Elements;
+using Dialogue_System.Elements;
 using UnityEditor.Experimental.GraphView;
+using UnityEditor.UIElements;
 using UnityEngine.UIElements;
-
-namespace DialogueSystem.ElementUtility
+using Object = UnityEngine.Object;
+namespace Dialogue_System.ElementUtility
 {
     using Elements;
+
     internal static class DialogueElementUtility
     {
         public static Button CreateButton(string text, Action onClick = null)
@@ -17,11 +19,13 @@ namespace DialogueSystem.ElementUtility
             return button;
         }
 
-        public static Port CreatePort(this DialogueNode node, string portName = "", Orientation orientation = Orientation.Horizontal, Direction direction = Direction.Output, Port.Capacity capacity = Port.Capacity.Single)
+        public static Port CreatePort(this DialogueNode node, string portName = "",
+            Orientation orientation = Orientation.Horizontal, Direction direction = Direction.Output,
+            Port.Capacity capacity = Port.Capacity.Single)
         {
-          Port port = node.InstantiatePort(orientation, direction, capacity, typeof(bool));
-          port.portName = portName;
-          return port;
+            Port port = node.InstantiatePort(orientation, direction, capacity, typeof(bool));
+            port.portName = portName;
+            return port;
         }
 
         public static Foldout CreateFoldout(string title, bool Collapsed = false)
@@ -40,7 +44,6 @@ namespace DialogueSystem.ElementUtility
             TextField textField = new TextField()
             {
                 value = value,
-                
             };
             if (onValueChange != null)
             {
@@ -58,6 +61,22 @@ namespace DialogueSystem.ElementUtility
             textArea.style.maxWidth = 300;
 
             return textArea;
+        }
+
+        public static ObjectField CreateObjectField(Object obj = null,
+            Type objectType = null, EventCallback<ChangeEvent<Object>> onValueChanged = null)
+        {
+            ObjectField objectField = new ObjectField()
+            {
+                value = obj,
+                objectType = objectType ?? typeof(Object),
+                allowSceneObjects = false,
+            };
+            if (onValueChanged != null)
+            {
+                objectField.RegisterValueChangedCallback(onValueChanged);
+            }
+            return objectField;
         }
     }
 }

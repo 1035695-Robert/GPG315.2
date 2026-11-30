@@ -1,8 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DialogueSystem.Elements;
-using DialogueSystem.Enumerators;
+using Dialogue_System.Elements;
+using Dialogue_System.Enumerators;
 using UnityEngine;
 using UnityEngine.UIElements;
 using UnityEditor;
@@ -31,30 +31,30 @@ internal partial class DialogueWindow
         var newDialogue = new DialogueData
         {
             ID = Guid.NewGuid().ToString(),
-            Name = _selectedSceneData.CharacterList[index].Name,
+            Name = _selectedScene.CharacterList[index].Name,
             DialogueText = null,
-            Colour = _selectedSceneData.CharacterList[index].Colour,
+            Colour = _selectedScene.CharacterList[index].Colour,
             Type = dialogueType,
             Position = new Vector2(200, 200)
         };
-        _selectedSceneData.DialogueList.Add(newDialogue);
+        _selectedScene.DialogueList.Add(newDialogue);
         _graphView.CreateNode(newDialogue);
     }
 
 
     void RefreshGraph()
     {
-        if (_selectedSceneData == null || _selectedSceneData.DialogueList == null) return;
+        if (_selectedScene == null || _selectedScene.DialogueList == null) return;
 
         
-        _charListView.itemsSource = _selectedSceneData.CharacterList;
+        _charListView.itemsSource = _selectedScene.CharacterList;
         _charListView.style.display = DisplayStyle.Flex;
         _charListView.Rebuild();
 
         _graphView.ClearGraph();
-        _graphView.SetSceneData(_selectedSceneData);
+        _graphView.SetSceneData(_selectedScene);
 
-        foreach (DialogueData dialogue in _selectedSceneData.DialogueList)
+        foreach (DialogueData dialogue in _selectedScene.DialogueList)
         {
             _graphView.CreateNode(dialogue);
         }

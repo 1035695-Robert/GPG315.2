@@ -7,9 +7,9 @@ using UnityEngine;
 
 internal static class DialogueUIObject
 {
-   [MenuItem("GameObject/Managers/DialogueManager")]
-   public static void CreateDialgueUI(MenuCommand menuCommand)
-   {
-      CreateUtility.CreateObject("DialogueManager");
-   }
+    [MenuItem("GameObject/Managers/DialogueManager")]
+    public static void CreateDialogueUI(MenuCommand menuCommand)
+    {
+        CreateUtility.CreateObject("DialogueSystem", typeof(DialogueSystem));
+    }
 }

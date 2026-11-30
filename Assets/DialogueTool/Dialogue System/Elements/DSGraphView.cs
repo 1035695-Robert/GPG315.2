@@ -1,26 +1,26 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DialogueSystem.Elements;
+using Dialogue_System.Elements;
 using UnityEditor;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 using UnityEngine.UIElements;
-using DialogueSystem.Enumerators;
+using Dialogue_System.Enumerators;
 using Edge = UnityEditor.Experimental.GraphView.Edge;
 
 internal class DSGraphView : GraphView
 {
     private MiniMap miniMap;
-    public SceneData _currentSceneData;
+    public Scene CurrentScene;
 
     public DSGraphView()
     {
         AddManipulators();
         AddGridBackground();
-        //AddMiniMap();
+        AddMiniMap();
         AddStyle();
-        //AddMiniMapStyles();
+        AddMiniMapStyles();
         onGraphVeiwChange();
     }
 
@@ -64,7 +64,7 @@ internal class DSGraphView : GraphView
     {
         miniMap = new MiniMap()
         {
-            anchored = true,
+            anchored = false,
         };
         miniMap.SetPosition(new Rect(15, 50, 200, 200));
         Add(miniMap);
@@ -84,27 +84,27 @@ internal class DSGraphView : GraphView
         Insert(0, gridBackground);
     }
 
-    // private void AddMiniMapStyles()
-    // {
-    //     StyleColor backgroundColor = new StyleColor(new Color32(29, 29, 30, 255));
-    //     StyleColor borderColour = new StyleColor(new Color32(51, 51, 51, 255));
-    //     miniMap.style.backgroundColor = backgroundColor;
-    //     miniMap.style.borderBottomColor = borderColour;
-    //     miniMap.style.borderTopColor = borderColour;
-    //     miniMap.style.borderLeftColor = borderColour;
-    //     miniMap.style.borderRightColor = borderColour;
-    // }
-
-    public void SetSceneData(SceneData selectedSceneData)
+    private void AddMiniMapStyles()
     {
-        _currentSceneData = selectedSceneData;
+        StyleColor backgroundColor = new StyleColor(new Color32(29, 29, 30, 255));
+        StyleColor borderColour = new StyleColor(new Color32(51, 51, 51, 255));
+        miniMap.style.backgroundColor = backgroundColor;
+        miniMap.style.borderBottomColor = borderColour;
+        miniMap.style.borderTopColor = borderColour;
+        miniMap.style.borderLeftColor = borderColour;
+        miniMap.style.borderRightColor = borderColour;
+    }
+
+    public void SetSceneData(Scene selectedScene)
+    {
+        CurrentScene = selectedScene;
     }
 
     private void onGraphVeiwChange()
     {
         graphViewChanged = (changes) =>
         {
-            if (_currentSceneData == null) return changes;
+            if (CurrentScene == null) return changes;
             if (changes.edgesToCreate != null)
             {
                 foreach (var edge in changes.edgesToCreate)
@@ -126,7 +126,7 @@ internal class DSGraphView : GraphView
                     }
                     else if (element is DialogueNode node)
                     {
-                        _currentSceneData.DialogueList.Remove(node.Data);
+                        CurrentScene.DialogueList.Remove(node.Data);
                     }
                 }
             }
@@ -142,7 +142,7 @@ internal class DSGraphView : GraphView
                 }
             }
 
-            EditorUtility.SetDirty(_currentSceneData);
+            EditorUtility.SetDirty(CurrentScene);
             return changes;
         };
     }
@@ -150,13 +150,13 @@ internal class DSGraphView : GraphView
 
     public void SaveChanges()
     {
-        if (_currentSceneData != null)
-            EditorUtility.SetDirty(_currentSceneData);
+        if (CurrentScene != null)
+            EditorUtility.SetDirty(CurrentScene);
     }
 
     public void ClearGraph()
     {
-        _currentSceneData = null;
+        CurrentScene = null;
         DeleteElements(graphElements.ToList());
     }
 

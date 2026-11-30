@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Dialogue_System.Enumerators;
 using UnityEngine;
 
-public class SceneData : ScriptableObject
+public class Scene : ScriptableObject
 {
     [field: SerializeField] public string ID { get; set; }
     [field: SerializeField] public string SceneName { get; set; }
@@ -14,9 +14,10 @@ public class SceneData : ScriptableObject
     [field: SerializeField] public List<string> OldNodeNames { get; set; }
     [field: SerializeField] public MasterDialogueData MasterDialogueData { get; set; }
 
-    public void Initialize(string fileName)
+    public void Initialize(string fileName, MasterDialogueData masterDialogueData)
     {
         SceneName = fileName;
+        MasterDialogueData = masterDialogueData;
         DialogueList = new List<DialogueData>();
         OldNodeNames = new List<string>();
     }
@@ -41,14 +42,14 @@ internal class DialogueData
     [field: SerializeField] public DialogueType Type { get; set; }
     [field: SerializeField] public Vector3 Position { get; set; }
 }
-
+[Serializable]
 public class LocalisedDialogueData
 {
     [field: SerializeField] public string Language { get; set; }
     [field: SerializeField] public string Text { get; set;}
 }
 
-[Serializable]
+[Serializable] 
 internal class ChoiceSaveData
 {
     [field: SerializeField] public List<LocalisedDialogueData> LocalisedChoiceTexts { get; set; }

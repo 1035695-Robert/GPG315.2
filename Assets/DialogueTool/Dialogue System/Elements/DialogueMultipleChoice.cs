@@ -1,0 +1,168 @@
+using System.Collections.Generic;
+using Dialogue_System.Elements;
+using Dialogue_System.ElementUtility;
+using Dialogue_System.Enumerators;
+using UnityEditor.Experimental.GraphView;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+internal class DialogueMultipleChoice : DialogueNode
+{
+    private readonly Dictionary<ChoiceSaveData, VisualElement> _choiceFieldContainer =
+        new Dictionary<ChoiceSaveData, VisualElement>();
+
+    public override void Initialize(DialogueData data, DSGraphView graphView)
+    {
+        base.Initialize(data, graphView);
+        DialogueType = DialogueType.MultiChoice;
+        if (Choices.Count == 0)
+        {
+            Choices.Add(CreateNewChoiceData());
+        }
+    }
+
+    private ChoiceSaveData CreateNewChoiceData()
+    {
+        var choice = new ChoiceSaveData
+        {
+            LocalisedChoiceTexts = new List<LocalisedDialogueData>()
+        };
+        foreach (var language in GraphView.GetAllLanguages())
+        {
+            choice.LocalisedChoiceTexts.Add(new LocalisedDialogueData
+            {
+                Language = language,
+                Text = "New Choice"
+            });
+        }
+
+        return choice;
+    }
+
+    public override void SwitchLanguage(string newLanguage)
+    {
+        base.SwitchLanguage(newLanguage);
+        foreach (var choice in _choiceFieldContainer)
+        {
+            RefreshChoiceFields(choice.Key, choice.Value);
+        }
+    }
+
+
+    public override void Draw()
+    {
+        _choiceFieldContainer.Clear();
+        base.Draw();
+
+        Button addChoiceButton = DialogueElementUtility.CreateButton("Add Choice", () =>
+        {
+            ChoiceSaveData choiceData = CreateNewChoiceData();
+            Choices.Add(choiceData);
+
+            Port choicePort = CreateChoicePort(choiceData);
+            outputContainer.Add(choicePort);
+        });
+
+        TextContainer.Add(addChoiceButton);
+
+        foreach (ChoiceSaveData choice in Choices)
+        {
+            Port choicePort = CreateChoicePort(choice);
+            outputContainer.Add(choicePort);
+        }
+
+        RefreshExpandedState();
+    }
+
+    private Port CreateChoicePort(object userdata)
+    {
+        Port choicePort = this.CreatePort();
+        choicePort.userData = userdata;
+        choicePort.style.height = StyleKeyword.Auto;
+        choicePort.style.minHeight = 24;
+        choicePort.style.alignItems = Align.FlexStart;
+        choicePort.style.paddingTop = 4;
+        choicePort.style.paddingBottom = 4;
+        
+        ChoiceSaveData choiceData = (ChoiceSaveData)userdata;
+       
+        Button deleteChoiceButton = DialogueElementUtility.CreateButton("X", () =>
+        {
+            if (Choices.Count == 1) return;
+            if (choicePort.connected)
+            {
+                GraphView.DeleteElements(choicePort.connections);
+            }
+
+            Choices.Remove(choiceData);
+            _choiceFieldContainer.Remove(choiceData);
+            outputContainer.Remove(choicePort);
+            GraphView.SaveChanges();
+        });
+        
+       VisualElement fieldContainer = new VisualElement();
+
+        _choiceFieldContainer[choiceData] = fieldContainer;
+
+        RefreshChoiceFields(choiceData, fieldContainer);
+        choicePort.Add(deleteChoiceButton);
+        choicePort.Add(fieldContainer);
+        return choicePort;
+    }
+
+    private void RefreshChoiceFields(ChoiceSaveData choiceKey, VisualElement container)
+    {
+        container.Clear();
+        choiceKey.LocalisedChoiceTexts ??= new List<LocalisedDialogueData>();
+
+
+        List<string> languageToShow = _currentLanguage == "All"
+            ? GraphView.GetAllLanguages()
+            : new List<string> { _currentLanguage };
+
+        if (string.IsNullOrWhiteSpace(_currentLanguage) || languageToShow.Count == 0)
+        {
+            HelpBox warningbox = new HelpBox();
+            warningbox.style.maxWidth = 220;
+            var label = warningbox.Q<Label>("unity-help-box__label");
+            if (label != null)
+            {
+                label.style.whiteSpace = WhiteSpace.Normal;
+                label.style.flexShrink = 1;
+            }
+
+            container.Add(warningbox);
+            return;
+        }
+
+
+        VisualElement targetParent = container;
+
+        if (_currentLanguage == "All")
+        {
+            Foldout choiceFoldout = DialogueElementUtility.CreateFoldout("All Languages");
+            container.Add(choiceFoldout);
+            targetParent = choiceFoldout;
+        }
+
+        foreach (string language in languageToShow)
+        {
+            var entry = GetOrCreateEntry(choiceKey.LocalisedChoiceTexts, language);
+            if (entry == null) continue;
+
+            if (string.IsNullOrWhiteSpace(entry.Text))
+            {
+                entry.Text = "New Choice";
+            }
+            
+            TextField choiceText = DialogueElementUtility.CreateTextField(entry.Text,
+                evt => { GetOrCreateEntry(choiceKey.LocalisedChoiceTexts, language).Text = evt.newValue; });
+            if (_currentLanguage == "All")
+            {
+                choiceText.label = language;
+            }
+
+            targetParent.Add(choiceText);
+        }
+    }
+}

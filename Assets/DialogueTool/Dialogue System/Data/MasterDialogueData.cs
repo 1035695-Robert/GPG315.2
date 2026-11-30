@@ -2,18 +2,16 @@ using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
-using DialogueSystem.Enumerators;
+using Dialogue_System.Enumerators;
 using UnityEngine.UIElements;
 
 [CreateAssetMenu(fileName = "New Dialogue", menuName = "Dialogue Asset", order = 1)]
 public class MasterDialogueData : ScriptableObject
 {
     [field: SerializeField] public string FileName { get; set; }
-    [field: SerializeField] public List<SceneData> sceneData { get; set; } = new();
+    [field: SerializeField] public List<Scene> sceneData { get; set; } = new();
     [field: SerializeField] public List<LanguageData> languageData { get; set; } = new();
 }
-
-
 
 [Serializable]
 public class LanguageData

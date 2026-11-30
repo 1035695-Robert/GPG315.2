@@ -1,7 +1,7 @@
 using System.Collections.Generic;
-using DialogueSystem.Elements;
-using DialogueSystem.ElementUtility;
-using DialogueSystem.Enumerators;
+using Dialogue_System.Elements;
+using Dialogue_System.ElementUtility;
+using Dialogue_System.Enumerators;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 

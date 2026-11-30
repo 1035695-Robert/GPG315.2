@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Net.Mime;
 using UnityEngine;
-using DialogueSystem.Enumerators;
+using Dialogue_System.Enumerators;
 
 public class DialogueScriptableObject : ScriptableObject
 {

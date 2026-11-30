@@ -45,7 +45,7 @@ internal partial class DialogueWindow
         {
             reorderable = true,
 
-            itemsSource = masterDialogueDataObject != null ? masterDialogueDataObject.sceneData : new List<SceneData>(),
+            itemsSource = masterDialogueDataObject != null ? masterDialogueDataObject.sceneData : new List<Scene>(),
             fixedItemHeight = 24,
             makeItem = () =>
             {
@@ -83,16 +83,16 @@ internal partial class DialogueWindow
 
     private void OnSelection(IEnumerable<object> scenes)
     {
-        var selectedScene = scenes?.OfType<SceneData>().FirstOrDefault();
+        var selectedScene = scenes?.OfType<Scene>().FirstOrDefault();
         if (selectedScene == null)
         {
-            _selectedSceneData = null;
+            _selectedScene = null;
             _graphView?.ClearGraph();
             _charListView.style.display = DisplayStyle.None;
             return;
         }
 
-        _selectedSceneData = selectedScene;
+        _selectedScene = selectedScene;
         
         RefreshCharacter();
         RefreshGraph();
@@ -103,10 +103,10 @@ internal partial class DialogueWindow
     {
         if (masterDialogueDataObject == null) return;
         
-        var newScene = CreateInstance<SceneData>();
+        var newScene = CreateInstance<Scene>();
         string defaultName = "Scene" + (masterDialogueDataObject.sceneData.Count + 1);
         newScene.name = defaultName;
-        newScene.Initialize(defaultName);
+        newScene.Initialize(defaultName, masterDialogueDataObject);
         
         AssetDatabase.AddObjectToAsset(newScene, masterDialogueDataObject);
         masterDialogueDataObject.sceneData.Add(newScene);
@@ -118,7 +118,7 @@ internal partial class DialogueWindow
         
         _sceneListView.Rebuild();
 
-        _selectedSceneData = newScene;
+        _selectedScene = newScene;
 
 
         int index = masterDialogueDataObject.sceneData.Count - 1;
