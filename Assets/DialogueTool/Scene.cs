@@ -1,6 +1,6 @@
 using System;
 using System.Collections.Generic;
-using DialogueSystem.Enumerators;
+using Dialogue_System.Enumerators;
 using UnityEngine;
 
 public class SceneData : ScriptableObject
@@ -12,6 +12,7 @@ public class SceneData : ScriptableObject
     [field: SerializeField] internal List<DialogueData> DialogueList { get; set; } = new();
 
     [field: SerializeField] public List<string> OldNodeNames { get; set; }
+    [field: SerializeField] public MasterDialogueData MasterDialogueData { get; set; }
 
     public void Initialize(string fileName)
     {
