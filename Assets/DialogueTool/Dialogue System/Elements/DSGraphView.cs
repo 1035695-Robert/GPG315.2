@@ -204,6 +204,8 @@ internal class DSGraphView : GraphView
     public List<string> GetAllLanguages()
     {
         var languages = GetLanguagesCallback?.Invoke();
-        return languages ?? new List<string>();
+        if (languages == null) return new List<string>();
+        
+        return languages.FindAll(lang => !string.IsNullOrWhiteSpace(lang) && lang != "All");
     }
 }

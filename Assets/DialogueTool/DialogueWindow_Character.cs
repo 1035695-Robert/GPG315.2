@@ -18,7 +18,7 @@ internal partial class DialogueWindow
 {
     EditorToolbarButton addCharacterButton;
     private TextField textName;
-    
+
     private VisualElement CharacterHeader()
     {
         var charRow = new VisualElement();
@@ -32,7 +32,7 @@ internal partial class DialogueWindow
                 unityTextAlign = TextAnchor.MiddleLeft
             }
         });
-        
+
         addCharacterButton = new EditorToolbarButton(() => AddCharacter())
         {
             iconImage = EditorGUIUtility.IconContent("d_Toolbar Plus").image as Texture2D,
@@ -56,12 +56,12 @@ internal partial class DialogueWindow
             makeItem = () =>
             {
                 var charDropdown = new Foldout()
-                { 
+                {
                     name = "char-dropdown",
-                    text =  "New Character",
+                    text = "New Character",
                     value = false
                 };
-                
+
                 var nameContainer = new VisualElement
                 {
                     style =
@@ -69,12 +69,12 @@ internal partial class DialogueWindow
                         flexDirection = FlexDirection.Row
                     }
                 };
-                nameContainer.Add(new Label{text  = "Name", style = { unityTextAlign = TextAnchor.MiddleLeft}});
-                
+                nameContainer.Add(new Label { text = "Name", style = { unityTextAlign = TextAnchor.MiddleLeft } });
+
                 var headerName = new TextField
                 {
                     name = "character-name-field",
-                    
+
                     style =
                     {
                         flexDirection = FlexDirection.RowReverse,
@@ -83,14 +83,14 @@ internal partial class DialogueWindow
                         alignContent = Align.FlexStart
                     },
                 };
-                
+
                 nameContainer.Add(headerName);
                 charDropdown.Add(nameContainer);
-                
+
                 colourField = new ColorField
                 {
                     name = "character-colour-field",
-                    value =  Color.white,
+                    value = Color.white,
                 };
 
                 charDropdown.Add(colourField);
@@ -107,11 +107,11 @@ internal partial class DialogueWindow
                         alignContent = Align.FlexStart
                     },
                 };
-                
+
                 charDropdown.Add(spriteSheetField);
-                
+
                 var addNode = (new Button()
-                {                    
+                {
                     name = "add-node",
                     text = "Add Dialogue",
                     style =
@@ -120,29 +120,41 @@ internal partial class DialogueWindow
                         alignContent = Align.Center
                     }
                 });
+              //  addNode.SetEnabled(false);
+                addNode.tooltip = "add name before creating Dialogue node";
                 charDropdown.Add(addNode);
+              
+                
+                // headerName.RegisterCallback<KeyDownEvent>(evt =>
+                // {
+                //     if(evt.keyCode == KeyCode.Return || evt.keyCode == KeyCode.KeypadEnter)
+                //         evt.StopPropagation();
+                // });
+                // headerName.RegisterValueChangedCallback(evt =>
+                // {
+                //     addNode.SetEnabled(!string.IsNullOrEmpty(evt.newValue));
+                // });
                 return charDropdown;
             },
-            
+
             bindItem = (element, index) =>
             {
                 var foldout = element.Q<Foldout>("char-dropdown");
                 var textField = element.Q<TextField>("character-name-field");
                 var colour = element.Q<ColorField>("character-colour-field");
                 var button = element.Q<Button>("add-node");
-                
-               
+
+
                 if (index < _selectedScene.CharacterList.Count && _selectedScene.CharacterList[index] != null)
                 {
-                    
                     var character = _selectedScene.CharacterList[index];
-                    
+
                     foldout.text = string.IsNullOrEmpty(character.Name)
                         ? "Character"
                         : character.Name;
-                    
+
                     foldout.AddManipulator(CharacterSettings(character));
-                    
+
                     //-- name binding--
                     if (textField.userData is EventCallback<FocusOutEvent> oldName)
                     {
@@ -152,53 +164,87 @@ internal partial class DialogueWindow
 
                     EventCallback<FocusOutEvent> newName = (evt) =>
                     {
+                        if (textField.value == character.Name) return;
+                        if (_selectedScene?.DialogueList == null) return;
+                        foreach (var data in _selectedScene.DialogueList)
+                        {
+                            if (data.Name != character.Name) continue;
+                            data.Name = textField.value;
+                        }
+
                         character.Name = textField.value;
-                        foldout.text = string.IsNullOrEmpty(textField.value) ?  "Character" : textField.value; 
+                        foldout.text = string.IsNullOrWhiteSpace(textField.value) ? "Character" : textField.value;
+                        RefreshGraph();
                     };
-                    
+
                     textField.RegisterCallback(newName);
                     textField.userData = newName;
-                    textField.value = character.Name;
+                    textField.SetValueWithoutNotify(character.Name);
 
                     // --colour Binding--
-                    if (colour.userData is EventCallback<ChangeEvent<Color>> oldColour)
+                    if (colour.userData is EventCallback<FocusOutEvent> oldColour)
                     {
-                        colour.UnregisterValueChangedCallback(oldColour);
+                        colour.UnregisterCallback(oldColour);
+                        colour.userData = null;
                     }
 
-                    colour.value = character.Colour;
+                    bool isWaitForClose = false;
+                    EventCallback<ChangeEvent<Color>> OnColourChange = (evt) =>
+                    {
+                        if (colour.value == character.Colour) return;
 
-                    EventCallback<ChangeEvent<Color>> newColor = (evt) => { character.Colour = evt.newValue; };
-                    colour.RegisterValueChangedCallback(newColor);
-                    colour.userData = newColor;
+                        character.Colour = evt.newValue;
 
+                        if (isWaitForClose) return;
+                        isWaitForClose = true;
 
+                        EditorApplication.CallbackFunction waitForColourClose = null;
+                        waitForColourClose = () =>
+                        {
+                            if (focusedWindow != null && focusedWindow.GetType().Name == "ColorPicker")
+                                return;
+                            EditorApplication.update -= waitForColourClose;
+                            isWaitForClose = false;
 
-                    button.clickable = new Clickable(()=> ShowDropdownNodeTypes(button, index));
-                    // ActivateNode(index, DialogueType.SingleChoice));
+                            if (_selectedScene?.DialogueList == null) return;
+                            foreach (var data in _selectedScene.DialogueList)
+                            {
+                                if (data.Name != character.Name) continue;
+                                data.Colour = colour.value;
+                            }
 
+                            RefreshDialogueGraph();
+                        };
+                        EditorApplication.update += waitForColourClose;
+                    };
+
+                    colour.RegisterCallback(OnColourChange);
+                    colour.userData = OnColourChange;
+                    colour.SetValueWithoutNotify(character.Colour);
+
+                    button.clickable = new Clickable(() => ShowDropdownNodeTypes(button, index));
                 }
             }
         };
 
         if (_selectedScene == null)
         {
-            _charListView.style.display =  DisplayStyle.None;
+            _charListView.style.display = DisplayStyle.None;
             return _charListView;
         }
 
         _charListView.itemsSource = _selectedScene.CharacterList;
-        _charListView.style.display =  DisplayStyle.Flex;
-        
+        _charListView.style.display = DisplayStyle.Flex;
+
         return _charListView;
     }
 
     private void ShowDropdownNodeTypes(VisualElement button, int index)
     {
         var menu = new GenericDropdownMenu();
-        menu.AddItem("New Dialogue",false,()=>  ActivateNode(index, DialogueType.SingleChoice));
-        menu.AddItem("New Choices Dialogue",false,()=>  ActivateNode(index, DialogueType.MultiChoice));
-        menu.DropDown(button.worldBound, button, true,true);
+        menu.AddItem("New Dialogue", false, () => ActivateNode(index, DialogueType.SingleChoice));
+        menu.AddItem("New Choices Dialogue", false, () => ActivateNode(index, DialogueType.MultiChoice));
+        menu.DropDown(button.worldBound, button, true, true);
         menu.contentContainer.Query<Label>().ForEach(label =>
         {
             label.style.unityTextAlign = TextAnchor.MiddleCenter;
@@ -207,36 +253,33 @@ internal partial class DialogueWindow
             label.style.marginLeft = 0;
             label.style.marginRight = 0;
             label.style.marginBottom = 0;
-            label.style.marginTop= 0;
-           
+            label.style.marginTop = 0;
+
 
             if (label.parent != null)
             {
                 label.parent.style.width = Length.Percent(100);
                 label.parent.style.flexGrow = 1;
                 label.parent.style.justifyContent = Justify.Center;
-
             }
         });
-        menu.contentContainer.Query<VisualElement>(classes: "unity-base-dropdown__checkmark").ForEach(cm =>
-        {
-
-        });
+        menu.contentContainer.Query<VisualElement>(classes: "unity-base-dropdown__checkmark").ForEach(cm => { });
     }
-    
+
     private IManipulator CharacterSettings(CharacterData character)
     {
         CharacterData targetChar = character;
-        ContextualMenuManipulator contextualMenuManipulator = new ContextualMenuManipulator(
-            menuEvent => menuEvent.menu.AppendAction("Delete", action => DeleteCharacter(targetChar))
+        ContextualMenuManipulator contextualMenuManipulator =
+            new ContextualMenuManipulator(menuEvent =>
+                menuEvent.menu.AppendAction("Delete", action => DeleteCharacter(targetChar))
             );
         return contextualMenuManipulator;
     }
 
     private void DeleteCharacter(CharacterData targetChar)
     {
-       _selectedScene.CharacterList.Remove(targetChar);
-       RefreshCharacter();
+        _selectedScene.CharacterList.Remove(targetChar);
+        RefreshCharacter();
     }
 
 
@@ -254,16 +297,13 @@ internal partial class DialogueWindow
     }
 
 
-   
-
-
     private void RefreshCharacter()
     {
         if (_selectedScene == null) return;
-        
-        _selectedScene.CharacterList??= new List<CharacterData>();
+
+        _selectedScene.CharacterList ??= new List<CharacterData>();
         _charListView.itemsSource = _selectedScene.CharacterList;
-        _charListView.style.display =  DisplayStyle.Flex;
+        _charListView.style.display = DisplayStyle.Flex;
         _charListView.Rebuild();
     }
 }

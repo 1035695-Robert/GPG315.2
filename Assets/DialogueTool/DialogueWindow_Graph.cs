@@ -16,11 +16,11 @@ internal partial class DialogueWindow
 
         _graphView.GetLanguagesCallback = () =>
         {
-            if(masterDialogueDataObject ==  null|| masterDialogueDataObject.languageData == null)
+            if (masterDialogueDataObject == null || masterDialogueDataObject.languageData == null)
                 return new List<string>();
             return masterDialogueDataObject.languageData.Select(l => l.LanguageName).ToList();
         };
-        
+
         _graphColumn.Add(_graphView);
 
         _graphView.StretchToParentSize();
@@ -28,9 +28,12 @@ internal partial class DialogueWindow
 
     private void ActivateNode(int index, DialogueType dialogueType)
     {
+        var character = _selectedScene.CharacterList[index];
+        character.EnsureID();
         var newDialogue = new DialogueData
         {
             ID = Guid.NewGuid().ToString(),
+            CharacterID = character.ID,
             Name = _selectedScene.CharacterList[index].Name,
             DialogueText = null,
             Colour = _selectedScene.CharacterList[index].Colour,
@@ -46,11 +49,16 @@ internal partial class DialogueWindow
     {
         if (_selectedScene == null || _selectedScene.DialogueList == null) return;
 
-        
         _charListView.itemsSource = _selectedScene.CharacterList;
         _charListView.style.display = DisplayStyle.Flex;
         _charListView.Rebuild();
 
+        RefreshDialogueGraph();
+    }
+
+    private void RefreshDialogueGraph()
+    {
+        if (_selectedScene == null || _selectedScene.DialogueList == null) return;
         _graphView.ClearGraph();
         _graphView.SetSceneData(_selectedScene);
 
@@ -58,6 +66,7 @@ internal partial class DialogueWindow
         {
             _graphView.CreateNode(dialogue);
         }
+
         _graphView.LoadConnections();
     }
 }

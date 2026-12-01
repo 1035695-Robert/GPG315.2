@@ -15,25 +15,32 @@ MonoBehaviour:
   <ID>k__BackingField: 
   <SceneName>k__BackingField: Scene1
   <CharacterList>k__BackingField:
-  - <Name>k__BackingField: 
-    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+  - <Name>k__BackingField: sd
+    <ID>k__BackingField: 
+    <Colour>k__BackingField: {r: 0.31787336, g: 1, b: 0, a: 1}
+  - <Name>k__BackingField: a
+    <ID>k__BackingField: 
+    <Colour>k__BackingField: {r: 1, g: 0, b: 0.96225405, a: 0}
   <DialogueList>k__BackingField:
-  - <ID>k__BackingField: 79eac632-056b-4aff-b59c-5fe69eeee90f
-    <Name>k__BackingField: 
+  - <Name>k__BackingField: sd
+    <ID>k__BackingField: 79eac632-056b-4aff-b59c-5fe69eeee90f
     <DialogueText>k__BackingField:
     - <Language>k__BackingField: English
+      <Text>k__BackingField: sddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd-
+    - <Language>k__BackingField: Japanese
       <Text>k__BackingField: 
+    - <Language>k__BackingField: German
+      <Text>k__BackingField: 
+    <CharacterID>k__BackingField: 
     <Choices>k__BackingField:
-    - <LocalisedChoiceTexts>k__BackingField:
-      - <Language>k__BackingField: 
-        <Text>k__BackingField: sdfsdf
-      - <Language>k__BackingField: English
-        <Text>k__BackingField: New Choice
-      <NodeId>k__BackingField: af83f28e-c665-4fb1-b429-08b104556328
     - <LocalisedChoiceTexts>k__BackingField:
       - <Language>k__BackingField: 
         <Text>k__BackingField: dfgdfg
       - <Language>k__BackingField: English
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: Japanese
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: German
         <Text>k__BackingField: New Choice
       <NodeId>k__BackingField: e994877e-fac2-4aa6-bcc7-095ace0e43ac
     - <LocalisedChoiceTexts>k__BackingField:
@@ -41,47 +48,104 @@ MonoBehaviour:
         <Text>k__BackingField: hfghfgh
       - <Language>k__BackingField: English
         <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: Japanese
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: German
+        <Text>k__BackingField: New Choice
       <NodeId>k__BackingField: 538765c4-b50a-45bd-95fe-775aa24de831
-    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: English
+        <Text>k__BackingField: new Choice
+      - <Language>k__BackingField: Japanese
+        <Text>k__BackingField: new Choice
+      - <Language>k__BackingField: German
+        <Text>k__BackingField: new Choice
+      <NodeId>k__BackingField: af83f28e-c665-4fb1-b429-08b104556328
+    <Colour>k__BackingField: {r: 1, g: 0, b: 0.96225405, a: 0}
     <Type>k__BackingField: 1
-    <Position>k__BackingField: {x: 57, y: -26, z: 0}
-  - <ID>k__BackingField: af83f28e-c665-4fb1-b429-08b104556328
-    <Name>k__BackingField: 
+    <Position>k__BackingField: {x: -79, y: -35, z: 0}
+  - <Name>k__BackingField: sd
+    <ID>k__BackingField: af83f28e-c665-4fb1-b429-08b104556328
     <DialogueText>k__BackingField:
     - <Language>k__BackingField: English
+      <Text>k__BackingField: GOODBYE WORK
+    - <Language>k__BackingField: Japanese
       <Text>k__BackingField: 
+    - <Language>k__BackingField: German
+      <Text>k__BackingField: 
+    <CharacterID>k__BackingField: 
     <Choices>k__BackingField:
     - <LocalisedChoiceTexts>k__BackingField: []
-      <NodeId>k__BackingField: 
-    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+      <NodeId>k__BackingField: 5a266cd5-614e-4072-aa50-ceb4566e742c
+    <Colour>k__BackingField: {r: 1, g: 0, b: 0.96225405, a: 0}
     <Type>k__BackingField: 0
-    <Position>k__BackingField: {x: 394, y: -122, z: 0}
-  - <ID>k__BackingField: 538765c4-b50a-45bd-95fe-775aa24de831
-    <Name>k__BackingField: 
+    <Position>k__BackingField: {x: 360, y: 158, z: 0}
+  - <Name>k__BackingField: sd
+    <ID>k__BackingField: 538765c4-b50a-45bd-95fe-775aa24de831
     <DialogueText>k__BackingField:
     - <Language>k__BackingField: English
+      <Text>k__BackingField: qwqweqwe
+    - <Language>k__BackingField: Japanese
       <Text>k__BackingField: 
+    - <Language>k__BackingField: German
+      <Text>k__BackingField: 
+    <CharacterID>k__BackingField: 
     <Choices>k__BackingField:
     - <LocalisedChoiceTexts>k__BackingField:
-      - <Language>k__BackingField: 
-        <Text>k__BackingField: 
       - <Language>k__BackingField: English
         <Text>k__BackingField: New Choice
-      <NodeId>k__BackingField: 
-    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+      - <Language>k__BackingField: Japanese
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: German
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 79eac632-056b-4aff-b59c-5fe69eeee90f
+    <Colour>k__BackingField: {r: 1, g: 0, b: 0.96225405, a: 0}
     <Type>k__BackingField: 1
-    <Position>k__BackingField: {x: 394, y: 128, z: 0}
-  - <ID>k__BackingField: e994877e-fac2-4aa6-bcc7-095ace0e43ac
-    <Name>k__BackingField: 
+    <Position>k__BackingField: {x: 359, y: -6, z: 0}
+  - <Name>k__BackingField: sd
+    <ID>k__BackingField: e994877e-fac2-4aa6-bcc7-095ace0e43ac
     <DialogueText>k__BackingField:
     - <Language>k__BackingField: English
+      <Text>k__BackingField: sdfhsdkjf
+    - <Language>k__BackingField: Japanese
       <Text>k__BackingField: 
+    - <Language>k__BackingField: German
+      <Text>k__BackingField: 
+    <CharacterID>k__BackingField: 
     <Choices>k__BackingField:
     - <LocalisedChoiceTexts>k__BackingField: []
       <NodeId>k__BackingField: 
-    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+    <Colour>k__BackingField: {r: 1, g: 0, b: 0.96225405, a: 0}
     <Type>k__BackingField: 0
-    <Position>k__BackingField: {x: 394, y: -3, z: 0}
+    <Position>k__BackingField: {x: 307, y: -363, z: 0}
+  - <Name>k__BackingField: sd
+    <ID>k__BackingField: 5a266cd5-614e-4072-aa50-ceb4566e742c
+    <DialogueText>k__BackingField:
+    - <Language>k__BackingField: English
+      <Text>k__BackingField: tsidfhksjdfhaskldjfslkajhflaskd askldhfaklsjhdflk
+    - <Language>k__BackingField: Japanese
+      <Text>k__BackingField: 
+    - <Language>k__BackingField: German
+      <Text>k__BackingField: 
+    <CharacterID>k__BackingField: 
+    <Choices>k__BackingField:
+    - <LocalisedChoiceTexts>k__BackingField: []
+      <NodeId>k__BackingField: 
+    <Colour>k__BackingField: {r: 1, g: 0, b: 0.96225405, a: 0}
+    <Type>k__BackingField: 0
+    <Position>k__BackingField: {x: 733, y: 158, z: 0}
+  - <Name>k__BackingField: sd
+    <ID>k__BackingField: 72d0faf3-b542-403b-879b-211d7134a610
+    <DialogueText>k__BackingField:
+    - <Language>k__BackingField: Japanese
+      <Text>k__BackingField: 
+    <CharacterID>k__BackingField: 
+    <Choices>k__BackingField:
+    - <LocalisedChoiceTexts>k__BackingField: []
+      <NodeId>k__BackingField: 
+    <Colour>k__BackingField: {r: 1, g: 0, b: 0.96225405, a: 0}
+    <Type>k__BackingField: 0
+    <Position>k__BackingField: {x: 167, y: 407, z: 0}
   <OldNodeNames>k__BackingField: []
   <MasterDialogueData>k__BackingField: {fileID: 11400000}
 --- !u!114 &-785573683786947407
@@ -98,7 +162,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <ID>k__BackingField: 
   <SceneName>k__BackingField: Scene3
-  <CharacterList>k__BackingField: []
+  <CharacterList>k__BackingField:
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
   <DialogueList>k__BackingField: []
   <OldNodeNames>k__BackingField: []
   <MasterDialogueData>k__BackingField: {fileID: 11400000}
@@ -119,8 +192,51 @@ MonoBehaviour:
   - {fileID: -1030329401496976433}
   - {fileID: 3544943225053707794}
   - {fileID: -785573683786947407}
+  - {fileID: 5208408316018768527}
+  - {fileID: 4946077282193956802}
+  - {fileID: 2012024487838618273}
+  - {fileID: 7285109633901294554}
   <languageData>k__BackingField:
   - LanguageName: English
+  - LanguageName: Japanese
+  - LanguageName: German
+--- !u!114 &2012024487838618273
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b752f8a7f015c94dbaed26c60c52e8f, type: 3}
+  m_Name: Scene6
+  m_EditorClassIdentifier: 
+  <ID>k__BackingField: 
+  <SceneName>k__BackingField: Scene6
+  <CharacterList>k__BackingField:
+  - <Name>k__BackingField: xvcxcvbxcv
+    <ID>k__BackingField: 2e2b0b15-20bb-4304-b49d-ce3e765492a0
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+  <DialogueList>k__BackingField:
+  - <Name>k__BackingField: xvcxcvbxcv
+    <ID>k__BackingField: e9b8273d-0d22-4d1b-8198-bbfd9736f8fb
+    <DialogueText>k__BackingField: []
+    <CharacterID>k__BackingField: 
+    <Choices>k__BackingField:
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: English
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: Japanese
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: German
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+    <Type>k__BackingField: 1
+    <Position>k__BackingField: {x: 152, y: 292, z: 0}
+  <OldNodeNames>k__BackingField: []
+  <MasterDialogueData>k__BackingField: {fileID: 11400000}
 --- !u!114 &3544943225053707794
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -135,6 +251,241 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   <ID>k__BackingField: 
   <SceneName>k__BackingField: Scene2
+  <CharacterList>k__BackingField:
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+  <DialogueList>k__BackingField:
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: 67739500-021d-4851-83a7-1c258c2172af
+    <DialogueText>k__BackingField:
+    - <Language>k__BackingField: English
+      <Text>k__BackingField: 
+    - <Language>k__BackingField: Japanese
+      <Text>k__BackingField: 
+    - <Language>k__BackingField: German
+      <Text>k__BackingField: 
+    <CharacterID>k__BackingField: 
+    <Choices>k__BackingField:
+    - <LocalisedChoiceTexts>k__BackingField: []
+      <NodeId>k__BackingField: 1278b538-953f-46fc-a2ec-1ccf78d4859c
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+    <Type>k__BackingField: 0
+    <Position>k__BackingField: {x: -171, y: 39, z: 0}
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: 1278b538-953f-46fc-a2ec-1ccf78d4859c
+    <DialogueText>k__BackingField:
+    - <Language>k__BackingField: English
+      <Text>k__BackingField: 
+    - <Language>k__BackingField: Japanese
+      <Text>k__BackingField: 
+    - <Language>k__BackingField: German
+      <Text>k__BackingField: 
+    <CharacterID>k__BackingField: 
+    <Choices>k__BackingField:
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: English
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: Japanese
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: German
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: English
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: Japanese
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: German
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: English
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: Japanese
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: German
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: English
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: Japanese
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: German
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 2b48d5a4-73fe-4524-8e7f-aa161eef3781
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+    <Type>k__BackingField: 1
+    <Position>k__BackingField: {x: 148, y: 48, z: 0}
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: 2b48d5a4-73fe-4524-8e7f-aa161eef3781
+    <DialogueText>k__BackingField:
+    - <Language>k__BackingField: Japanese
+      <Text>k__BackingField: 
+    - <Language>k__BackingField: English
+      <Text>k__BackingField: 
+    - <Language>k__BackingField: German
+      <Text>k__BackingField: 
+    <CharacterID>k__BackingField: 
+    <Choices>k__BackingField:
+    - <LocalisedChoiceTexts>k__BackingField: []
+      <NodeId>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+    <Type>k__BackingField: 0
+    <Position>k__BackingField: {x: 557, y: 199, z: 0}
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: 5a801190-309a-471e-9859-60cc4a7e6d39
+    <DialogueText>k__BackingField:
+    - <Language>k__BackingField: Japanese
+      <Text>k__BackingField: 
+    - <Language>k__BackingField: English
+      <Text>k__BackingField: 
+    - <Language>k__BackingField: German
+      <Text>k__BackingField: 
+    <CharacterID>k__BackingField: 
+    <Choices>k__BackingField:
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: Japanese
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: English
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: German
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+    <Type>k__BackingField: 1
+    <Position>k__BackingField: {x: 324, y: 385, z: 0}
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: 3e84ea92-fb8a-43cf-b096-f660942d8798
+    <DialogueText>k__BackingField:
+    - <Language>k__BackingField: German
+      <Text>k__BackingField: 
+    <CharacterID>k__BackingField: 
+    <Choices>k__BackingField:
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: German
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+    <Type>k__BackingField: 1
+    <Position>k__BackingField: {x: 200, y: 200, z: 0}
+  <OldNodeNames>k__BackingField: []
+  <MasterDialogueData>k__BackingField: {fileID: 11400000}
+--- !u!114 &4946077282193956802
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b752f8a7f015c94dbaed26c60c52e8f, type: 3}
+  m_Name: Scene5
+  m_EditorClassIdentifier: 
+  <ID>k__BackingField: 
+  <SceneName>k__BackingField: Scene5
+  <CharacterList>k__BackingField:
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: aa41b2d9-f217-40d3-bace-1f803f680f10
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+  <DialogueList>k__BackingField:
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: 48327890-00d1-43dd-a4d3-d80b39a28b32
+    <DialogueText>k__BackingField: []
+    <CharacterID>k__BackingField: 
+    <Choices>k__BackingField:
+    - <LocalisedChoiceTexts>k__BackingField: []
+      <NodeId>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+    <Type>k__BackingField: 0
+    <Position>k__BackingField: {x: 200, y: 200, z: 0}
+  <OldNodeNames>k__BackingField: []
+  <MasterDialogueData>k__BackingField: {fileID: 11400000}
+--- !u!114 &5208408316018768527
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b752f8a7f015c94dbaed26c60c52e8f, type: 3}
+  m_Name: Scene4
+  m_EditorClassIdentifier: 
+  <ID>k__BackingField: 
+  <SceneName>k__BackingField: Scene4
+  <CharacterList>k__BackingField:
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+  <DialogueList>k__BackingField:
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: 29427644-7a89-451b-829c-ab857815f27b
+    <DialogueText>k__BackingField:
+    - <Language>k__BackingField: English
+      <Text>k__BackingField: 
+    - <Language>k__BackingField: Japanese
+      <Text>k__BackingField: 
+    - <Language>k__BackingField: German
+      <Text>k__BackingField: 
+    <CharacterID>k__BackingField: 
+    <Choices>k__BackingField:
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: English
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: Japanese
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: German
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+    <Type>k__BackingField: 1
+    <Position>k__BackingField: {x: 548, y: 166, z: 0}
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: f276be62-52ea-4136-8e96-3b64efd284b9
+    <DialogueText>k__BackingField:
+    - <Language>k__BackingField: Japanese
+      <Text>k__BackingField: 
+    <CharacterID>k__BackingField: 
+    <Choices>k__BackingField:
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: Japanese
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+    <Type>k__BackingField: 1
+    <Position>k__BackingField: {x: 377, y: 364, z: 0}
+  - <Name>k__BackingField: 
+    <ID>k__BackingField: 35012bdc-56a3-4f69-ac23-a563fde4dad9
+    <DialogueText>k__BackingField:
+    - <Language>k__BackingField: Japanese
+      <Text>k__BackingField: 
+    <CharacterID>k__BackingField: 
+    <Choices>k__BackingField:
+    - <LocalisedChoiceTexts>k__BackingField: []
+      <NodeId>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
+    <Type>k__BackingField: 1
+    <Position>k__BackingField: {x: 200, y: 200, z: 0}
+  <OldNodeNames>k__BackingField: []
+  <MasterDialogueData>k__BackingField: {fileID: 11400000}
+--- !u!114 &7285109633901294554
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b752f8a7f015c94dbaed26c60c52e8f, type: 3}
+  m_Name: Scene7
+  m_EditorClassIdentifier: 
+  <ID>k__BackingField: 
+  <SceneName>k__BackingField: Scene7
   <CharacterList>k__BackingField: []
   <DialogueList>k__BackingField: []
   <OldNodeNames>k__BackingField: []

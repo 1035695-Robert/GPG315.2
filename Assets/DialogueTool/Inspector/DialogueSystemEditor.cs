@@ -36,18 +36,34 @@ namespace DialogueTool.Inspector
                     languages = new string[languageList.Count];
                 for (int i = 0; i < languageList.Count; i++)
                     languages[i] = languageList[i].LanguageName;
-                
+
 
                 EditorGUILayout.Space();
 
-                   int newIndex = EditorGUILayout.Popup("Language", currentIndex, languages);
-                   if(newIndex != currentIndex)
-                       languageIndex.intValue = newIndex;
+                int newIndex = EditorGUILayout.Popup("Language", currentIndex, languages);
+                if (newIndex != currentIndex)
+                {
+                    languageIndex.intValue = newIndex;
+                    Debug.Log(languageIndex.intValue);
+                    serializedObject.ApplyModifiedProperties();
+                    Debug.Log(ds.LanguageIndex);
+                }
+
+                if (GUILayout.Button("Choice1"))
+                {
+                    ds.AdvanceDialogue(0);
+                }
+
+                if (GUILayout.Button("Choice2"))
+                {
+                    ds.AdvanceDialogue(1);
+                }
+
+                if (GUILayout.Button("Choice3"))
+                {
+                    ds.AdvanceDialogue(2);
+                }
             }
-
-            serializedObject.ApplyModifiedProperties();
         }
-
-        
     }
 }

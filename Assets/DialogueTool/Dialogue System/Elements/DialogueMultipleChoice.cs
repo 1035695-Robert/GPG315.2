@@ -115,12 +115,10 @@ internal class DialogueMultipleChoice : DialogueNode
         container.Clear();
         choiceKey.LocalisedChoiceTexts ??= new List<LocalisedDialogueData>();
 
+        List<string> allLanguages = GraphView.GetAllLanguages();
 
-        List<string> languageToShow = _currentLanguage == "All"
-            ? GraphView.GetAllLanguages()
-            : new List<string> { _currentLanguage };
-
-        if (string.IsNullOrWhiteSpace(_currentLanguage) || languageToShow.Count == 0)
+       
+        if (string.IsNullOrWhiteSpace(_currentLanguage) || allLanguages.Count == 0)
         {
             HelpBox warningbox = new HelpBox();
             warningbox.style.maxWidth = 220;
@@ -134,6 +132,20 @@ internal class DialogueMultipleChoice : DialogueNode
             container.Add(warningbox);
             return;
         }
+
+        foreach ( string language in  allLanguages)
+        {
+            var entry = GetOrCreateEntry(choiceKey.LocalisedChoiceTexts, language);
+            if (entry != null && string.IsNullOrWhiteSpace(entry.Text))
+            {
+                entry.Text = "new Choice";
+            }
+        }
+        
+        
+        List<string> languageToShow = _currentLanguage == "All"
+            ? GraphView.GetAllLanguages()
+            : new List<string> { _currentLanguage };
 
 
         VisualElement targetParent = container;
@@ -149,11 +161,6 @@ internal class DialogueMultipleChoice : DialogueNode
         {
             var entry = GetOrCreateEntry(choiceKey.LocalisedChoiceTexts, language);
             if (entry == null) continue;
-
-            if (string.IsNullOrWhiteSpace(entry.Text))
-            {
-                entry.Text = "New Choice";
-            }
             
             TextField choiceText = DialogueElementUtility.CreateTextField(entry.Text,
                 evt => { GetOrCreateEntry(choiceKey.LocalisedChoiceTexts, language).Text = evt.newValue; });

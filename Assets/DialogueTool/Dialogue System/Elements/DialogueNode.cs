@@ -24,7 +24,7 @@ namespace Dialogue_System.Elements
         public Texture2D ProfileIcon { get; set; }
         public DialogueType DialogueType { get; set; }
         public Color Colour { get; set; }
-
+        
         public Sprite characterSprite { get; set; }
 
 
@@ -45,7 +45,7 @@ namespace Dialogue_System.Elements
             CharacterName = Data.Name;
             Colour = Data.Colour;
             DialogueType = Data.Type;
-            Choices = Data.Choices ??= new List<ChoiceSaveData>();
+            Choices = Data.Choices ??= new List<ChoiceSaveData>(); ;
 
             data.DialogueText ??= new List<LocalisedDialogueData>();
             SwitchLanguage(GraphView.ActiveLanguage);
@@ -136,6 +136,10 @@ namespace Dialogue_System.Elements
                 text = CharacterName,
                 style =
                 {
+                    marginLeft = 5,
+                    flexGrow = 0,
+                    flexShrink = 0, alignSelf = Align.FlexStart,
+                    whiteSpace = WhiteSpace.NoWrap,
                     backgroundColor = new StyleColor(new Color(0, 0, 0, 0.5f))
                 }
             };
@@ -225,9 +229,16 @@ namespace Dialogue_System.Elements
                 {
                     value = currentValue,
                     multiline = true,
+                    verticalScrollerVisibility = ScrollerVisibility.Auto,
+                    selectAllOnFocus = true,
+                    doubleClickSelectsWord = true,
+                    tripleClickSelectsLine = true,
                     style =
                     {
-                        height = 50,
+                        minHeight = 10, height = StyleKeyword.Auto, maxHeight = 50,
+                        width = 250,
+                        whiteSpace = WhiteSpace.Normal,
+                        overflow = Overflow.Hidden,
                     }
                 };
 

@@ -27,41 +27,60 @@ public class Scene : ScriptableObject
 internal class CharacterData
 {
     [field: SerializeField] public string Name { get; set; }
-    [field: SerializeField] public Color Colour { get; set; }
+
+    [field: SerializeField] public string ID { get; set;} = Guid.NewGuid().ToString();
+    [field: HideInInspector]
+    [field: SerializeField]
+    public Color Colour { get; set; }
+
+    public void EnsureID()
+    {
+        if (string.IsNullOrEmpty(ID))
+        { 
+            ID = Guid.NewGuid().ToString();
+        }
+    }
 }
 
 [Serializable]
 internal class DialogueData
 {
-    [field: SerializeField] public string ID { get; set; }
     [field: SerializeField] public string Name { get; set; }
-    [field: SerializeField] public List<LocalisedDialogueData> DialogueText { get; set; }
 
+    [field: HideInInspector]
+    [field: SerializeField]
+    public string ID { get; set; }
+
+    [field: SerializeField] public List<LocalisedDialogueData> DialogueText { get; set; }
+    [field: SerializeField] public string CharacterID { get; set; }
     [field: SerializeField] public List<ChoiceSaveData> Choices { get; set; }
     [field: SerializeField] public Color Colour { get; set; }
     [field: SerializeField] public DialogueType Type { get; set; }
     [field: SerializeField] public Vector3 Position { get; set; }
 }
+
 [Serializable]
 public class LocalisedDialogueData
 {
     [field: SerializeField] public string Language { get; set; }
-    [field: SerializeField] public string Text { get; set;}
+    [field: SerializeField] public string Text { get; set; }
 }
 
-[Serializable] 
+[Serializable]
 internal class ChoiceSaveData
 {
     [field: SerializeField] public List<LocalisedDialogueData> LocalisedChoiceTexts { get; set; }
-    [field: SerializeField] public string NodeId { get; set; }
+
+    [field: HideInInspector]
+    [field: SerializeField]
+    public string NodeId { get; set; }
 
     public string GetText(string languageName)
     {
         var entry = LocalisedChoiceTexts.Find(x => x.Language == languageName);
         if (entry != null && !string.IsNullOrEmpty(entry.Text))
             return entry.Text;
-        
+
         return LocalisedChoiceTexts.Count > 0 ? LocalisedChoiceTexts[0].Text : string.Empty;
     }
 }
-

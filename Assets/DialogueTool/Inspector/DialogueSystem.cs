@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Dialogue_System.Enumerators;
 using UnityEngine;
 
@@ -9,23 +10,63 @@ namespace DialogueTool.Inspector
         public Scene scene;
         [HideInInspector] public int LanguageIndex;
 
+        private Dictionary<string, DialogueData> _nodeLookup = new Dictionary<string, DialogueData>();
+        private DialogueData _currentNode;
 
         void Start()
         {
-            Debug.Log(LanguageIndex);
-            int zeroBaseIndex = LanguageIndex - 1;
-            for (int i = 0; i < scene.DialogueList.Count; i++)
+            if (scene == null || scene.DialogueList == null || scene.DialogueList.Count <= 0) return;
+
+            _nodeLookup.Clear();
+            foreach (var node in scene.DialogueList)
             {
-                var charName = scene.DialogueList[i].Name;
-                var text = scene.DialogueList[i].DialogueText;
-                if (scene.DialogueList[i].Type == DialogueType.MultiChoice)
+                if (!string.IsNullOrEmpty(node.ID))
                 {
-                    scene.DialogueList[i].Choices.ForEach(choice => Debug.Log(choice.LocalisedChoiceTexts[zeroBaseIndex].Language));
+                    _nodeLookup[node.ID] = node;
                 }
-                if (zeroBaseIndex >= 0 && zeroBaseIndex < text.Count)
+            }
+
+            ShowNode(scene.DialogueList[0]);
+        }
+
+        private void ShowNode(DialogueData node)
+        {
+            _currentNode = node;
+            if (LanguageIndex >= 0 && LanguageIndex < node.DialogueText.Count)
+            {
+                Debug.Log($"{node.Name} : {node.DialogueText[LanguageIndex].Text}");
+            }
+
+            if (node.Type == DialogueType.MultiChoice)
+            {
+                for (int i = 0; i < node.Choices.Count; i++)
                 {
-                    Debug.Log($"{charName}:{text[zeroBaseIndex].Text}");
+                    var choiceText = node.Choices[i].LocalisedChoiceTexts;
+                    if (LanguageIndex >= 0 && LanguageIndex < choiceText.Count)
+                    {
+                        Debug.Log($"choice [{i}]: {choiceText[LanguageIndex].Text}");
+                    }
                 }
+            }
+        }
+
+
+        public void AdvanceDialogue(int choiceIndex = 0)
+        {
+            if (_currentNode == null || _currentNode.Choices == null || choiceIndex >= _currentNode.Choices.Count)
+            {
+                _currentNode = null;
+                return;
+            }
+
+            string nextNode = _currentNode.Choices[choiceIndex].NodeId;
+            if (!string.IsNullOrEmpty(nextNode) && _nodeLookup.TryGetValue(nextNode, out DialogueData nextNodeData))
+            {
+                ShowNode(nextNodeData);
+            }
+            else
+            {
+                _currentNode = null;
             }
         }
     }
