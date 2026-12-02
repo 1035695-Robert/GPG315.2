@@ -24,8 +24,8 @@ namespace Dialogue_System.Elements
         public Texture2D ProfileIcon { get; set; }
         public DialogueType DialogueType { get; set; }
         public Color Colour { get; set; }
-        
-        public Sprite characterSprite { get; set; }
+
+        public Texture2D characterSprite { get; set; }
 
 
         protected string _currentLanguage = "Default";
@@ -45,7 +45,8 @@ namespace Dialogue_System.Elements
             CharacterName = Data.Name;
             Colour = Data.Colour;
             DialogueType = Data.Type;
-            Choices = Data.Choices ??= new List<ChoiceSaveData>(); ;
+            Choices = Data.Choices ??= new List<ChoiceSaveData>();
+            characterSprite = data.CharacterSprite;
 
             data.DialogueText ??= new List<LocalisedDialogueData>();
             SwitchLanguage(GraphView.ActiveLanguage);
@@ -98,25 +99,19 @@ namespace Dialogue_System.Elements
             // profileIcon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/test.png");
             // if (profileIcon == null) Debug.LogWarning("couldn't find image profile");
 
-            Label imageSlot = new Label
+            var imageSlot = new Image
             {
+                image = characterSprite,
+                scaleMode = ScaleMode.ScaleToFit,
                 style =
                 {
                     marginTop = 10,
                     marginBottom = 10,
                     height = 50,
                     width = 50,
-                    backgroundColor = Color.black
+                    backgroundColor = Color.white
                 }
             };
-            ObjectField objectField = DialogueElementUtility.CreateObjectField(characterSprite, typeof(Sprite), evt =>
-                {
-                    characterSprite = evt.newValue as Sprite;
-                    imageSlot.style.backgroundImage = characterSprite != null
-                        ? new StyleBackground(characterSprite)
-                        : new StyleBackground(StyleKeyword.None);
-                }
-            );
 
             container.Add(imageSlot);
             TextContainer = new VisualElement

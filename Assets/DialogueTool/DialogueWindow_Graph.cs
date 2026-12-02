@@ -37,6 +37,7 @@ internal partial class DialogueWindow
             Name = _selectedScene.CharacterList[index].Name,
             DialogueText = null,
             Colour = _selectedScene.CharacterList[index].Colour,
+            CharacterSprite = _selectedScene.CharacterList[index].sprite,
             Type = dialogueType,
             Position = new Vector2(200, 200)
         };

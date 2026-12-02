@@ -62,6 +62,7 @@ internal partial class DialogueWindow : EditorWindow
         }
         
         DisplayLanguages();
+        SelectLanguage();
     }
 
 

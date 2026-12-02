@@ -11,12 +11,15 @@ public class MasterDialogueData : ScriptableObject
     [field: SerializeField] public string FileName { get; set; }
     [field: SerializeField] public List<Scene> sceneData { get; set; } = new();
     [field: SerializeField] public List<LanguageData> languageData { get; set; } = new();
+    [field: SerializeField] public string CurrentLanguageName { get; set;}
 }
 
 [Serializable]
 public class LanguageData
 {
-    public string LanguageName;
+    [field: SerializeField]public string LanguageName { get; set;}
+    
+    
 }
 
 

@@ -108,6 +108,7 @@ internal partial class DialogueWindow
                     },
                 };
 
+
                 charDropdown.Add(spriteSheetField);
 
                 var addNode = (new Button()
@@ -120,20 +121,16 @@ internal partial class DialogueWindow
                         alignContent = Align.Center
                     }
                 });
-              //  addNode.SetEnabled(false);
-                addNode.tooltip = "add name before creating Dialogue node";
-                charDropdown.Add(addNode);
-              
                 
-                // headerName.RegisterCallback<KeyDownEvent>(evt =>
-                // {
-                //     if(evt.keyCode == KeyCode.Return || evt.keyCode == KeyCode.KeypadEnter)
-                //         evt.StopPropagation();
-                // });
-                // headerName.RegisterValueChangedCallback(evt =>
-                // {
-                //     addNode.SetEnabled(!string.IsNullOrEmpty(evt.newValue));
-                // });
+                charDropdown.Add(addNode);
+
+                headerName.RegisterValueChangedCallback(evt =>
+                {
+                    bool isValid = !string.IsNullOrEmpty(evt.newValue);
+                    addNode.SetEnabled(isValid);
+                    addNode.tooltip = isValid ? "" : "add name before creating Dialogue node";
+
+                });
                 return charDropdown;
             },
 
@@ -142,6 +139,7 @@ internal partial class DialogueWindow
                 var foldout = element.Q<Foldout>("char-dropdown");
                 var textField = element.Q<TextField>("character-name-field");
                 var colour = element.Q<ColorField>("character-colour-field");
+                var sprite = element.Q<ObjectField>("character-spritesheet-field");
                 var button = element.Q<Button>("add-node");
 
 
@@ -168,19 +166,23 @@ internal partial class DialogueWindow
                         if (_selectedScene?.DialogueList == null) return;
                         foreach (var data in _selectedScene.DialogueList)
                         {
-                            if (data.Name != character.Name) continue;
+                            if (data.CharacterID != character.ID) continue;
                             data.Name = textField.value;
                         }
 
                         character.Name = textField.value;
                         foldout.text = string.IsNullOrWhiteSpace(textField.value) ? "Character" : textField.value;
-                        RefreshGraph();
+                        RefreshDialogueGraph();
                     };
 
                     textField.RegisterCallback(newName);
                     textField.userData = newName;
                     textField.SetValueWithoutNotify(character.Name);
 
+                    bool hasName = !string.IsNullOrEmpty(character.Name);
+                        button.SetEnabled(hasName);
+                    button.tooltip = hasName ? "" : "add name before creating Dialogue node";
+                    
                     // --colour Binding--
                     if (colour.userData is EventCallback<FocusOutEvent> oldColour)
                     {
@@ -209,18 +211,47 @@ internal partial class DialogueWindow
                             if (_selectedScene?.DialogueList == null) return;
                             foreach (var data in _selectedScene.DialogueList)
                             {
-                                if (data.Name != character.Name) continue;
+                                if (data.CharacterID != character.ID) continue;
                                 data.Colour = colour.value;
                             }
 
                             RefreshDialogueGraph();
                         };
+
                         EditorApplication.update += waitForColourClose;
                     };
 
                     colour.RegisterCallback(OnColourChange);
                     colour.userData = OnColourChange;
                     colour.SetValueWithoutNotify(character.Colour);
+
+                    if (sprite.userData is EventCallback<ChangeEvent<UnityEngine.Object>> oldSprite)
+                    {
+                        sprite.UnregisterCallback(oldSprite);
+                        sprite.userData = null;
+                    }
+
+                    sprite.SetValueWithoutNotify(character.sprite);
+
+                    EventCallback<ChangeEvent<UnityEngine.Object>> newSprite = (evt) =>
+                    {
+                        var tex = evt.newValue as Texture2D;
+                        if (sprite.value == character.sprite) return;
+
+                        character.sprite = tex;
+
+                        if (_selectedScene?.DialogueList == null) return;
+                        foreach (var data in _selectedScene.DialogueList)
+                        {
+                            if (data.CharacterID != character.ID) continue;
+                            data.CharacterSprite = sprite.value as Texture2D;
+                        }
+
+                        RefreshDialogueGraph();
+                    };
+
+                    sprite.RegisterValueChangedCallback(newSprite);
+                    sprite.userData = newSprite;
 
                     button.clickable = new Clickable(() => ShowDropdownNodeTypes(button, index));
                 }

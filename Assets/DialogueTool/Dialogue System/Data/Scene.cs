@@ -33,6 +33,7 @@ internal class CharacterData
     [field: SerializeField]
     public Color Colour { get; set; }
 
+    [field: SerializeField] public Texture2D sprite { get; set; }
     public void EnsureID()
     {
         if (string.IsNullOrEmpty(ID))
@@ -55,6 +56,7 @@ internal class DialogueData
     [field: SerializeField] public string CharacterID { get; set; }
     [field: SerializeField] public List<ChoiceSaveData> Choices { get; set; }
     [field: SerializeField] public Color Colour { get; set; }
+    [field: SerializeField] public Texture2D CharacterSprite { get; set; }
     [field: SerializeField] public DialogueType Type { get; set; }
     [field: SerializeField] public Vector3 Position { get; set; }
 }
