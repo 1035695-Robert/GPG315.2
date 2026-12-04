@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using Dialogue_System.Enumerators;
+using UnityEditor;
 using UnityEngine;
+using Object = UnityEngine.Object;
 
 public class Scene : ScriptableObject
 {
@@ -33,12 +35,29 @@ internal class CharacterData
     [field: SerializeField]
     public Color Colour { get; set; }
 
-    [field: SerializeField] public Texture2D sprite { get; set; }
+    [field: SerializeField] public Texture2D Profiles { get; set; }
+    [field: SerializeField] public List<Sprite> CharacterSprites { get; set; }
     public void EnsureID()
     {
         if (string.IsNullOrEmpty(ID))
         { 
             ID = Guid.NewGuid().ToString();
+        }
+    }
+
+    public void SetSprites()
+    {
+        CharacterSprites = new List<Sprite>();
+        if (Profiles == null) return;
+        
+        string path = AssetDatabase.GetAssetPath(Profiles);
+        Object[] assets = AssetDatabase.LoadAllAssetsAtPath(path);
+        foreach(Object obj in assets)
+        {
+            if (obj is Sprite sprite)
+            {
+                CharacterSprites.Add(sprite);
+            }
         }
     }
 }
@@ -56,7 +75,7 @@ internal class DialogueData
     [field: SerializeField] public string CharacterID { get; set; }
     [field: SerializeField] public List<ChoiceSaveData> Choices { get; set; }
     [field: SerializeField] public Color Colour { get; set; }
-    [field: SerializeField] public Texture2D CharacterSprite { get; set; }
+    [field: SerializeField] public Sprite CharacterSprite { get; set; }
     [field: SerializeField] public DialogueType Type { get; set; }
     [field: SerializeField] public Vector3 Position { get; set; }
 }

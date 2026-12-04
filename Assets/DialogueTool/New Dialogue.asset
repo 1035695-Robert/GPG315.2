@@ -36,16 +36,36 @@ MonoBehaviour:
   <ID>k__BackingField: 
   <SceneName>k__BackingField: Scene1
   <CharacterList>k__BackingField:
-  - <Name>k__BackingField: a
+  - <Name>k__BackingField: Pixel
     <ID>k__BackingField: a1473909-dd70-47c1-a51d-4d1245574e73
     <Colour>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
-    <sprite>k__BackingField: {fileID: 2800000, guid: 05733ff64daa30b4e8f9857abb78e773, type: 3}
+    <Profiles>k__BackingField: {fileID: 2800000, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    <CharacterSprites>k__BackingField:
+    - {fileID: -1216906236, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: 1825957083, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: -2113961523, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: -1926610850, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: 963299078, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: 1169247141, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: 1199269644, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: 785654522, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: -655122312, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
   - <Name>k__BackingField: steven
     <ID>k__BackingField: bad7828d-58c9-4100-8736-50714809316b
-    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
-    <sprite>k__BackingField: {fileID: 2800000, guid: 05733ff64daa30b4e8f9857abb78e773, type: 3}
+    <Colour>k__BackingField: {r: 0, g: 0.6718564, b: 1, a: 1}
+    <Profiles>k__BackingField: {fileID: 2800000, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    <CharacterSprites>k__BackingField:
+    - {fileID: -1216906236, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: 1825957083, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: -2113961523, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: -1926610850, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: 963299078, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: 1169247141, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: 1199269644, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: 785654522, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    - {fileID: -655122312, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
   <DialogueList>k__BackingField:
-  - <Name>k__BackingField: a
+  - <Name>k__BackingField: Pixel
     <ID>k__BackingField: 9d2ab70b-f9a8-4f78-ad14-f49e484ff78b
     <DialogueText>k__BackingField:
     - <Language>k__BackingField: English
@@ -56,15 +76,17 @@ MonoBehaviour:
       <Text>k__BackingField: 
     - <Language>k__BackingField: pizza
       <Text>k__BackingField: 
+    - <Language>k__BackingField: sushi
+      <Text>k__BackingField: 
     <CharacterID>k__BackingField: a1473909-dd70-47c1-a51d-4d1245574e73
     <Choices>k__BackingField:
     - <LocalisedChoiceTexts>k__BackingField: []
       <NodeId>k__BackingField: 
     <Colour>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
-    <CharacterSprite>k__BackingField: {fileID: 2800000, guid: 05733ff64daa30b4e8f9857abb78e773, type: 3}
+    <CharacterSprite>k__BackingField: {fileID: -1216906236, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
     <Type>k__BackingField: 0
     <Position>k__BackingField: {x: 390, y: 200, z: 0}
-  - <Name>k__BackingField: a
+  - <Name>k__BackingField: Pixel
     <ID>k__BackingField: b9ccc8d6-84df-4c19-bbad-ab39a4638651
     <DialogueText>k__BackingField:
     - <Language>k__BackingField: English
@@ -75,14 +97,16 @@ MonoBehaviour:
       <Text>k__BackingField: 
     - <Language>k__BackingField: pizza
       <Text>k__BackingField: 
+    - <Language>k__BackingField: sushi
+      <Text>k__BackingField: 
     <CharacterID>k__BackingField: a1473909-dd70-47c1-a51d-4d1245574e73
     <Choices>k__BackingField:
     - <LocalisedChoiceTexts>k__BackingField: []
       <NodeId>k__BackingField: 
     <Colour>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
-    <CharacterSprite>k__BackingField: {fileID: 0}
+    <CharacterSprite>k__BackingField: {fileID: -1926610850, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
     <Type>k__BackingField: 0
-    <Position>k__BackingField: {x: 200, y: 344, z: 0}
+    <Position>k__BackingField: {x: 417, y: 550, z: 0}
   - <Name>k__BackingField: steven
     <ID>k__BackingField: f530bc8c-5725-4c6b-a0d1-70c6da03a123
     <DialogueText>k__BackingField:
@@ -94,6 +118,8 @@ MonoBehaviour:
       <Text>k__BackingField: 
     - <Language>k__BackingField: pizza
       <Text>k__BackingField: 
+    - <Language>k__BackingField: sushi
+      <Text>k__BackingField: 
     <CharacterID>k__BackingField: bad7828d-58c9-4100-8736-50714809316b
     <Choices>k__BackingField:
     - <LocalisedChoiceTexts>k__BackingField:
@@ -105,11 +131,13 @@ MonoBehaviour:
         <Text>k__BackingField: new Choice
       - <Language>k__BackingField: pizza
         <Text>k__BackingField: new Choice
-      <NodeId>k__BackingField: 
-    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
-    <CharacterSprite>k__BackingField: {fileID: 2800000, guid: 05733ff64daa30b4e8f9857abb78e773, type: 3}
+      - <Language>k__BackingField: sushi
+        <Text>k__BackingField: new Choice
+      <NodeId>k__BackingField: b9ccc8d6-84df-4c19-bbad-ab39a4638651
+    <Colour>k__BackingField: {r: 0, g: 0.6718564, b: 1, a: 1}
+    <CharacterSprite>k__BackingField: {fileID: -1216906236, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
     <Type>k__BackingField: 1
-    <Position>k__BackingField: {x: 285, y: 31, z: 0}
+    <Position>k__BackingField: {x: 46, y: 550, z: 0}
   - <Name>k__BackingField: steven
     <ID>k__BackingField: 14af9721-a734-4de0-9169-7304cd0315d6
     <DialogueText>k__BackingField:
@@ -121,6 +149,8 @@ MonoBehaviour:
       <Text>k__BackingField: 
     - <Language>k__BackingField: pizza
       <Text>k__BackingField: 
+    - <Language>k__BackingField: sushi
+      <Text>k__BackingField: 
     <CharacterID>k__BackingField: bad7828d-58c9-4100-8736-50714809316b
     <Choices>k__BackingField:
     - <LocalisedChoiceTexts>k__BackingField:
@@ -132,12 +162,54 @@ MonoBehaviour:
         <Text>k__BackingField: new Choice
       - <Language>k__BackingField: pizza
         <Text>k__BackingField: new Choice
+      - <Language>k__BackingField: sushi
+        <Text>k__BackingField: new Choice
       <NodeId>k__BackingField: 
-    <Colour>k__BackingField: {r: 0, g: 0, b: 0, a: 0}
-    <CharacterSprite>k__BackingField: {fileID: 2800000, guid: 05733ff64daa30b4e8f9857abb78e773, type: 3}
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: sdasd
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: pizza
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: sushi
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: sdasd
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: pizza
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: sushi
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: sdasd
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: pizza
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: sushi
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: sdasd
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: pizza
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: sushi
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: sdasd
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: pizza
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: sushi
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    <Colour>k__BackingField: {r: 0, g: 0.6718564, b: 1, a: 1}
+    <CharacterSprite>k__BackingField: {fileID: -1216906236, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
     <Type>k__BackingField: 1
-    <Position>k__BackingField: {x: -73, y: 200, z: 0}
-  - <Name>k__BackingField: a
+    <Position>k__BackingField: {x: -720, y: 239, z: 0}
+  - <Name>k__BackingField: Pixel
     <ID>k__BackingField: ab1e7d64-61ed-486a-9d27-c0b6e250f7c1
     <DialogueText>k__BackingField:
     - <Language>k__BackingField: english
@@ -148,14 +220,60 @@ MonoBehaviour:
       <Text>k__BackingField: 
     - <Language>k__BackingField: pizza
       <Text>k__BackingField: 
+    - <Language>k__BackingField: sushi
+      <Text>k__BackingField: 
     <CharacterID>k__BackingField: a1473909-dd70-47c1-a51d-4d1245574e73
     <Choices>k__BackingField:
     - <LocalisedChoiceTexts>k__BackingField: []
       <NodeId>k__BackingField: 
     <Colour>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
-    <CharacterSprite>k__BackingField: {fileID: 2800000, guid: 05733ff64daa30b4e8f9857abb78e773, type: 3}
+    <CharacterSprite>k__BackingField: {fileID: -1216906236, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
     <Type>k__BackingField: 0
-    <Position>k__BackingField: {x: -46, y: 6, z: 0}
+    <Position>k__BackingField: {x: -197, y: -70, z: 0}
+  - <Name>k__BackingField: Pixel
+    <ID>k__BackingField: 4c6401d4-5c92-47a3-a838-a97801fd8e49
+    <DialogueText>k__BackingField: []
+    <CharacterID>k__BackingField: a1473909-dd70-47c1-a51d-4d1245574e73
+    <Choices>k__BackingField:
+    - <LocalisedChoiceTexts>k__BackingField: []
+      <NodeId>k__BackingField: 
+    <Colour>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
+    <CharacterSprite>k__BackingField: {fileID: -1216906236, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    <Type>k__BackingField: 0
+    <Position>k__BackingField: {x: 173, y: -248, z: 0}
+  - <Name>k__BackingField: Pixel
+    <ID>k__BackingField: d9a4c564-efdd-4bcd-973a-d214ee4c4011
+    <DialogueText>k__BackingField: []
+    <CharacterID>k__BackingField: a1473909-dd70-47c1-a51d-4d1245574e73
+    <Choices>k__BackingField:
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: sdasd
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: pizza
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: sushi
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: sdasd
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: pizza
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: sushi
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    - <LocalisedChoiceTexts>k__BackingField:
+      - <Language>k__BackingField: sdasd
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: pizza
+        <Text>k__BackingField: New Choice
+      - <Language>k__BackingField: sushi
+        <Text>k__BackingField: New Choice
+      <NodeId>k__BackingField: 
+    <Colour>k__BackingField: {r: 1, g: 0, b: 0, a: 1}
+    <CharacterSprite>k__BackingField: {fileID: -1216906236, guid: 92398c1eb86cde04896bf7f4d632e944, type: 3}
+    <Type>k__BackingField: 1
+    <Position>k__BackingField: {x: 15, y: 183, z: 0}
   <OldNodeNames>k__BackingField: []
   <MasterDialogueData>k__BackingField: {fileID: 11400000}
 --- !u!114 &8967046114381158437

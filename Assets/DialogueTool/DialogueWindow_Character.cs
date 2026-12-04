@@ -231,20 +231,25 @@ internal partial class DialogueWindow
                         sprite.userData = null;
                     }
 
-                    sprite.SetValueWithoutNotify(character.sprite);
+                    sprite.SetValueWithoutNotify(character.Profiles);
 
                     EventCallback<ChangeEvent<UnityEngine.Object>> newSprite = (evt) =>
                     {
                         var tex = evt.newValue as Texture2D;
-                        if (sprite.value == character.sprite) return;
+                        if (sprite.value == character.Profiles) return;
 
-                        character.sprite = tex;
+                        character.Profiles = tex;
+                        character.SetSprites();
+
+                        var defaultSprite = (character.CharacterSprites != null && character.CharacterSprites.Count > 0)
+                            ? character.CharacterSprites[0]
+                            : null;
 
                         if (_selectedScene?.DialogueList == null) return;
                         foreach (var data in _selectedScene.DialogueList)
                         {
                             if (data.CharacterID != character.ID) continue;
-                            data.CharacterSprite = sprite.value as Texture2D;
+                            data.CharacterSprite = defaultSprite;
                         }
 
                         RefreshDialogueGraph();
