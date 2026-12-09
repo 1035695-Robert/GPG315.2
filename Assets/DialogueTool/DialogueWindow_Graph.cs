@@ -30,6 +30,10 @@ internal partial class DialogueWindow
     {
         var character = _selectedScene.CharacterList[index];
         character.EnsureID();
+        Sprite defaultSprite = (character.CharacterSprites != null && character.CharacterSprites.Count > 0)
+            ? character.CharacterSprites[0]
+            : null;
+
         var newDialogue = new DialogueData
         {
             ID = Guid.NewGuid().ToString(),
@@ -37,7 +41,7 @@ internal partial class DialogueWindow
             Name = _selectedScene.CharacterList[index].Name,
             DialogueText = null,
             Colour = _selectedScene.CharacterList[index].Colour,
-            CharacterSprite = _selectedScene.CharacterList[index].CharacterSprites[0],
+            CharacterSprite = defaultSprite,
             Type = dialogueType,
             Position = new Vector2(200, 200)
         };

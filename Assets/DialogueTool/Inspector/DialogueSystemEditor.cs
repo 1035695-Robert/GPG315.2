@@ -64,6 +64,7 @@ namespace DialogueTool.Inspector
                     ds.AdvanceDialogue(2);
                 }
             }
+            serializedObject.ApplyModifiedProperties();
         }
     }
 }

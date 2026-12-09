@@ -31,10 +31,12 @@ namespace DialogueTool.Inspector
 
         private void ShowNode(DialogueData node)
         {
+
             _currentNode = node;
             if (LanguageIndex >= 0 && LanguageIndex < node.DialogueText.Count)
             {
-                Debug.Log($"{node.Name} : {node.DialogueText[LanguageIndex].Text}");
+                string spriteName = node.CharacterSprite != null ? node.CharacterSprite.name : "no expression";
+                Debug.Log($"{node.Name} (Expression: {spriteName})\n {node.DialogueText[LanguageIndex].Text}");
             }
 
             if (node.Type == DialogueType.MultiChoice)

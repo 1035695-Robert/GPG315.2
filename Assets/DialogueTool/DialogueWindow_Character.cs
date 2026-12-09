@@ -25,7 +25,8 @@ internal partial class DialogueWindow
         charRow.AddToClassList("column-header");
         charRow.Add(new Label
         {
-            text = "Add Character", style =
+            text = "Add Character",
+            style =
             {
                 flexGrow = 1,
                 marginLeft = 4,
@@ -121,7 +122,7 @@ internal partial class DialogueWindow
                         alignContent = Align.Center
                     }
                 });
-                
+
                 charDropdown.Add(addNode);
 
                 headerName.RegisterValueChangedCallback(evt =>
@@ -151,7 +152,13 @@ internal partial class DialogueWindow
                         ? "Character"
                         : character.Name;
 
-                    foldout.AddManipulator(CharacterSettings(character));
+                    if (foldout.userData is IManipulator oldManipulator)
+                    {
+                        foldout.RemoveManipulator(oldManipulator);
+                    }
+                    var newManipulator = CharacterSettings(character);
+                    foldout.AddManipulator(newManipulator);
+                    foldout.userData = newManipulator;
 
                     //-- name binding--
                     if (textField.userData is EventCallback<FocusOutEvent> oldName)
@@ -180,11 +187,11 @@ internal partial class DialogueWindow
                     textField.SetValueWithoutNotify(character.Name);
 
                     bool hasName = !string.IsNullOrEmpty(character.Name);
-                        button.SetEnabled(hasName);
+                    button.SetEnabled(hasName);
                     button.tooltip = hasName ? "" : "add name before creating Dialogue node";
-                    
+
                     // --colour Binding--
-                    if (colour.userData is EventCallback<FocusOutEvent> oldColour)
+                    if (colour.userData is EventCallback < ChangeEvent<Color>> oldColour)
                     {
                         colour.UnregisterCallback(oldColour);
                         colour.userData = null;
@@ -258,7 +265,15 @@ internal partial class DialogueWindow
                     sprite.RegisterValueChangedCallback(newSprite);
                     sprite.userData = newSprite;
 
-                    button.clickable = new Clickable(() => ShowDropdownNodeTypes(button, index));
+                    if (button.userData is Action oldClick)
+                    {
+                        button.clicked -= oldClick;
+                        button.userData = null;
+                    }
+
+                    Action onClick = () => ShowDropdownNodeTypes(button, index);
+                    button.clicked += onClick;
+                    button.userData = onClick;
                 }
             }
         };

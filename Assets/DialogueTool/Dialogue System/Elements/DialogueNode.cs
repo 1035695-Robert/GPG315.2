@@ -37,7 +37,7 @@ namespace Dialogue_System.Elements
         public Image ImageProfile;
         protected VisualElement TextContainer;
         protected DSGraphView GraphView;
-        
+
         private DropdownField expressionSelection;
 
         public virtual void Initialize(DialogueData data, DSGraphView graphView)
@@ -98,9 +98,7 @@ namespace Dialogue_System.Elements
             titleContainer.style.height = 70;
             titleContainer.style.width = 300;
             titleContainer.style.backgroundColor = Colour;
-            
-            // profileIcon = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/test.png");
-            // if (profileIcon == null) Debug.LogWarning("couldn't find image profile");
+
 
             var imageSlot = new Image
             {
@@ -141,37 +139,37 @@ namespace Dialogue_System.Elements
                     backgroundColor = new StyleColor(new Color(0, 0, 0, 0.5f))
                 }
             };
-             var character = GraphView.CurrentScene?.CharacterList?.Find(x => x.ID == Data.CharacterID);
+            var character = GraphView.CurrentScene?.CharacterList?.Find(x => x.ID == Data.CharacterID);
 
-             if (character != null && character.CharacterSprites != null &&  character.CharacterSprites.Count > 0)
-             {
-                 List<string> spriteNames = character.CharacterSprites.Select(sprite => sprite.name).ToList();
-                 
-                 int currentIndex = character.CharacterSprites.IndexOf(Data.CharacterSprite);
-                 if(currentIndex < 0) currentIndex = 0;
-                 
-                  expressionSelection = new DropdownField( spriteNames, currentIndex);
+            if (character != null && character.CharacterSprites != null && character.CharacterSprites.Count > 0)
+            {
+                List<string> spriteNames = character.CharacterSprites.Select(sprite => sprite.name).ToList();
 
-                 expressionSelection.RegisterValueChangedCallback(evt =>
-                 {
-                     int selectionIndex = expressionSelection.index;
-                     if (selectionIndex >= 0 && selectionIndex < character.CharacterSprites.Count)
-                     {
-                         characterSprite = character.CharacterSprites[selectionIndex];
-                         Data.CharacterSprite = character.CharacterSprites[selectionIndex];
-                     }
-                     GraphView.CreateNode(Data);
-                 });
-                
-             }
+                int currentIndex = character.CharacterSprites.IndexOf(Data.CharacterSprite);
+                if (currentIndex < 0) currentIndex = 0;
 
-             TextContainer.Add(label);
-             TextContainer.Add(expressionSelection);
-                 container.Add(TextContainer);
-               
-             
+                expressionSelection = new DropdownField(spriteNames, currentIndex);
 
-             titleContainer.Insert(1, container);
+                expressionSelection.RegisterValueChangedCallback(evt =>
+                {
+                    int selectionIndex = expressionSelection.index;
+                    if (selectionIndex >= 0 && selectionIndex < character.CharacterSprites.Count)
+                    {
+                        characterSprite = character.CharacterSprites[selectionIndex];
+                        Data.CharacterSprite = character.CharacterSprites[selectionIndex];
+                        imageSlot.sprite = characterSprite;
+                    }
+                });
+
+            }
+
+            TextContainer.Add(label);
+            TextContainer.Add(expressionSelection);
+            container.Add(TextContainer);
+
+
+
+            titleContainer.Insert(1, container);
         }
 
         private void InputContainer()
