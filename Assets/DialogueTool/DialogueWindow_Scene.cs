@@ -16,6 +16,12 @@ internal partial class DialogueWindow
     TextField selectableLabel;
     private bool isCharacterListCreated;
 
+    /// <summary>
+    /// creates the top header of the scene column this also adds the PLUS icon using unity's built in icon content.
+    /// only the PLUS icon only adds the Scene which might change to be the whole header to make it more accessible.
+    /// </summary>
+    /// <returns></returns>
+    
     private VisualElement SceneHeader()
     {
         var sceneRow = new VisualElement();
@@ -38,6 +44,10 @@ internal partial class DialogueWindow
         sceneRow.Add(toolbarButton);
         return sceneRow;
     }
+    /// <summary>
+    /// creating the list is setting up the full column synced each scene added to the MasterDialogue
+    /// </summary>
+    /// <returns></returns>
 
     private ListView CreateSceneList()
     {
@@ -80,7 +90,11 @@ internal partial class DialogueWindow
     }
     
 
-
+/// <summary>
+/// Selects the scene you want to work on
+/// this will update/refresh both Graph and Character Lists
+/// </summary>
+/// <param name="scenes"></param>
     private void OnSelection(IEnumerable<object> scenes)
     {
         var selectedScene = scenes?.OfType<Scene>().FirstOrDefault();
@@ -98,7 +112,11 @@ internal partial class DialogueWindow
         RefreshGraph();
     }
 
-
+/// <summary>
+/// Adds an item to the List then selects the item.
+/// ImportAsset will create the child scriptable objects in the assets folder to masterDialogueData object.
+/// rebuilds the list every time it added then selects the new selected scene so you can edit it straight away
+/// </summary>
     private void AddScene()
     {
         if (masterDialogueDataObject == null) return;
@@ -110,6 +128,7 @@ internal partial class DialogueWindow
         
         AssetDatabase.AddObjectToAsset(newScene, masterDialogueDataObject);
         masterDialogueDataObject.sceneData.Add(newScene);
+        
         
         
         EditorUtility.SetDirty(masterDialogueDataObject);
