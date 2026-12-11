@@ -20,7 +20,6 @@ internal partial class DialogueWindow
     /// creates the top header of the scene column this also adds the PLUS icon using unity's built in icon content.
     /// only the PLUS icon only adds the Scene which might change to be the whole header to make it more accessible.
     /// </summary>
-    /// <returns></returns>
     
     private VisualElement SceneHeader()
     {
@@ -40,15 +39,16 @@ internal partial class DialogueWindow
         {
             iconImage = EditorGUIUtility.IconContent("d_Toolbar Plus").image as Texture2D,
         };
+        //uses the USS for the style that is used for both character and scene
         toolbarButton.AddToClassList("header-buttons");
         sceneRow.Add(toolbarButton);
         return sceneRow;
     }
+    
+    
     /// <summary>
     /// creating the list is setting up the full column synced each scene added to the MasterDialogue
     /// </summary>
-    /// <returns></returns>
-
     private ListView CreateSceneList()
     {
         _sceneListView = new ListView
@@ -94,7 +94,6 @@ internal partial class DialogueWindow
 /// Selects the scene you want to work on
 /// this will update/refresh both Graph and Character Lists
 /// </summary>
-/// <param name="scenes"></param>
     private void OnSelection(IEnumerable<object> scenes)
     {
         var selectedScene = scenes?.OfType<Scene>().FirstOrDefault();

@@ -40,6 +40,11 @@ namespace Dialogue_System.Elements
 
         private DropdownField expressionSelection;
 
+        /// <summary>
+        /// creation of new nodes happens here mainly setting up the data for the dialogue data within the scene
+        /// </summary>
+        /// <param name="data"></param>
+        /// <param name="graphView"></param>
         public virtual void Initialize(DialogueData data, DSGraphView graphView)
         {
             Data = data;
@@ -59,7 +64,8 @@ namespace Dialogue_System.Elements
             showInMiniMap = true;
         }
 
-
+//when a language is selected it checks for a match if theres no match create a localised entry for each node on screen.
+//prevents all languages to generate a match.
         protected LocalisedDialogueData GetOrCreateEntry(List<LocalisedDialogueData> list, string language)
         {
             if (string.IsNullOrEmpty(language) || language == "All")
@@ -76,14 +82,21 @@ namespace Dialogue_System.Elements
 
             return entry;
         }
-
+/// <summary>
+///base creation of a single node this is called from two childs inheriting from this class overrideing this function.
+/// </summary>
         public virtual void Draw()
         {
             TitleContainer();
             InputContainer();
             TextFieldContainer();
         }
-
+        /// <summary>
+        /// this is the top component of the nodes. [header]
+        /// adding elements like label for image character image, name, and dropdown field to have a list of names of expressions
+        ///
+        /// expressions are only available if the character has a registered texture2d/sprite sheet attached. to be able to view the dropdown field 
+        /// </summary>
         private void TitleContainer()
         {
             VisualElement container = new VisualElement
@@ -122,8 +135,6 @@ namespace Dialogue_System.Elements
                     marginTop = 5,
                     marginBottom = 5,
                     flexGrow = 1,
-                    // justifyContent = Justify.Center,
-                    // alignItems = Align.Center,
                 }
             };
 
@@ -172,6 +183,9 @@ namespace Dialogue_System.Elements
             titleContainer.Insert(1, container);
         }
 
+        /// <summary>
+        /// creating input port so that an output port can connect to.
+        /// </summary>
         private void InputContainer()
         {
             Port inputPort = this.CreatePort("Dialogue Connection", Orientation.Horizontal, Direction.Input,
@@ -182,6 +196,9 @@ namespace Dialogue_System.Elements
 
         private VisualElement _dialogueContainer;
 
+        /// <summary>
+        /// this section holds where the dialogue is written.
+        /// </summary>
         private void TextFieldContainer()
         {
             VisualElement customContainer = new VisualElement();
@@ -212,12 +229,21 @@ namespace Dialogue_System.Elements
             extensionContainer.Add(customContainer);
         }
 
+        //literally switches out the old language for a new.
         public virtual void SwitchLanguage(string newLanguage)
         {
             _currentLanguage = newLanguage;
             RefreshDialogueField();
         }
-
+        /// <summary>
+        /// updates the language based on the selected language
+        /// clears the old textfield out and adds the new one with the updated language text
+        /// if no languages are selected it will warn the user to add or seleect a language.
+        /// then it will add each language that is required based on what you select
+        /// all languages adds every language with individual fold fields.
+        ///
+        /// any text that is typed into the fields will be recorded and saved as data within the scriptable objects.
+        /// </summary>
         private void RefreshDialogueField()
         {
             if (_dialogueContainer == null)

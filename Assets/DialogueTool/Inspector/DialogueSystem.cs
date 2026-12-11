@@ -13,6 +13,10 @@ namespace DialogueTool.Inspector
         private Dictionary<string, DialogueData> _nodeLookup = new Dictionary<string, DialogueData>();
         private DialogueData _currentNode;
 
+        /// <summary>
+        /// to test it workin:
+        /// when unity runtime starts  it will find the first item on the list and debug the first information.
+        /// </summary>
         void Start()
         {
             if (scene == null || scene.DialogueList == null || scene.DialogueList.Count <= 0) return;
@@ -29,9 +33,14 @@ namespace DialogueTool.Inspector
             ShowNode(scene.DialogueList[0]);
         }
 
+        /// <summary>
+        /// show node finds the currect dialogue node and then debugs the information.
+        /// 
+        ///if the dialogue node is a multichoice node it will also display each of your options
+        /// </summary>
+        /// <param name="node"></param>
         private void ShowNode(DialogueData node)
         {
-
             _currentNode = node;
             if (LanguageIndex >= 0 && LanguageIndex < node.DialogueText.Count)
             {
@@ -52,7 +61,9 @@ namespace DialogueTool.Inspector
             }
         }
 
-
+        /// <summary>
+        /// if it is a multichoice node you can select mutliple buttons this will identify which node should be next in the dialogue.
+        /// </summary>
         public void AdvanceDialogue(int choiceIndex = 0)
         {
             if (_currentNode == null || _currentNode.Choices == null || choiceIndex >= _currentNode.Choices.Count)

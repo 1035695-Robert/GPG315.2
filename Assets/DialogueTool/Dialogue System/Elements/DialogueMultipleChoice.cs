@@ -11,6 +11,9 @@ internal class DialogueMultipleChoice : DialogueNode
     private readonly Dictionary<ChoiceSaveData, VisualElement> _choiceFieldContainer =
         new Dictionary<ChoiceSaveData, VisualElement>();
 
+    /// <summary>
+    /// sets the type to multichoice and creates a choice data for the dialogue node 
+    /// </summary>
     public override void Initialize(DialogueData data, DSGraphView graphView)
     {
         base.Initialize(data, graphView);
@@ -20,7 +23,10 @@ internal class DialogueMultipleChoice : DialogueNode
             Choices.Add(CreateNewChoiceData());
         }
     }
-
+/// <summary>
+/// creates and returns a new choice to the choicedata.
+/// also checks what language is selected allowing customisation of what the choice text would be alocated.
+/// </summary>
     private ChoiceSaveData CreateNewChoiceData()
     {
         var choice = new ChoiceSaveData
@@ -38,7 +44,7 @@ internal class DialogueMultipleChoice : DialogueNode
 
         return choice;
     }
-
+//updates each choicefields language.
     public override void SwitchLanguage(string newLanguage)
     {
         base.SwitchLanguage(newLanguage);
@@ -49,6 +55,10 @@ internal class DialogueMultipleChoice : DialogueNode
     }
 
 
+    /// <summary>
+    /// creates a button that allows users to add more choices to the dialogue
+    /// this will also add more output ports that can be connected to input ports.
+    /// </summary>
     public override void Draw()
     {
         _choiceFieldContainer.Clear();
@@ -73,7 +83,10 @@ internal class DialogueMultipleChoice : DialogueNode
 
         RefreshExpandedState();
     }
-
+    /// <summary>
+    /// for each port it will create a port/ labeling based on userdata for that set port.
+    /// this allows for each port to be updated of the naming for the choices text
+    /// </summary>
     private Port CreateChoicePort(object userdata)
     {
         Port choicePort = this.CreatePort();
@@ -109,7 +122,12 @@ internal class DialogueMultipleChoice : DialogueNode
         choicePort.Add(fieldContainer);
         return choicePort;
     }
-
+    
+    
+/// <summary>
+/// updates and refreshes fields when needed
+/// this could be when languages change and will update the textfields similarly to dialogue text fields 
+/// </summary>
     private void RefreshChoiceFields(ChoiceSaveData choiceKey, VisualElement container)
     {
         container.Clear();

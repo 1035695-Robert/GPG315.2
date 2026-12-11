@@ -18,7 +18,11 @@ internal partial class DialogueWindow
 {
     EditorToolbarButton addCharacterButton;
     private TextField textName;
-
+    private ColorField colourField;
+    /// <summary>
+    /// creates the top header of the Character column this also adds the PLUS icon using unity's built in icon content.
+    /// only the PLUS icon only adds the Character which might change to be the whole header to make it more accessible.
+    /// </summary>
     private VisualElement CharacterHeader()
     {
         var charRow = new VisualElement();
@@ -39,13 +43,20 @@ internal partial class DialogueWindow
             iconImage = EditorGUIUtility.IconContent("d_Toolbar Plus").image as Texture2D,
         };
 
-
+//uses the USS for the style that is used for both character and scene
         addCharacterButton.AddToClassList("header-buttons");
         charRow.Add(addCharacterButton);
         return charRow;
     }
 
-    private ColorField colourField;
+ 
+/// <summary>
+/// character list is a bit more complex than the scene listview.
+/// make item creates a containter that holds several elements this includes textfield, colourfield, button,and objectfield for sprites/texture2d
+/// bindItem binds events to each element allowing it to check conditions are met for an event to be called updating all visuals and data across the whole tool.
+/// example is name field: a text field that checks if theres a name or is empty which prevents the user from adding dialogue and also updates the data for the object
+/// additionally it automatically updates when finished and refreshs majority of the window to update this across the system.
+/// </summary>
 
     private ListView CreateCharacterList()
     {
@@ -125,6 +136,8 @@ internal partial class DialogueWindow
 
                 charDropdown.Add(addNode);
 
+                
+                //Adds a tooltip for users to know they have to name the character before they can add a dialogue node
                 headerName.RegisterValueChangedCallback(evt =>
                 {
                     bool isValid = !string.IsNullOrEmpty(evt.newValue);
@@ -258,7 +271,7 @@ internal partial class DialogueWindow
                             if (data.CharacterID != character.ID) continue;
                             data.CharacterSprite = defaultSprite;
                         }
-
+//make sure the right refresh graph function is called as it breaks if you call the wrong one.
                         RefreshDialogueGraph();
                     };
 
@@ -290,6 +303,12 @@ internal partial class DialogueWindow
         return _charListView;
     }
 
+/// <summary>
+/// this is called from the button press to add new Dialogue based on the Character.
+/// this gives the user two options of dialogue: singleChoice or MultiChoice.
+/// most of the style was trying to get the text centered in the panels but it was buggy trying to use USS.
+/// each button will send the graph a type of dialogue to register a new node based on that.
+/// </summary>
     private void ShowDropdownNodeTypes(VisualElement button, int index)
     {
         var menu = new GenericDropdownMenu();
@@ -317,6 +336,10 @@ internal partial class DialogueWindow
         menu.contentContainer.Query<VisualElement>(classes: "unity-base-dropdown__checkmark").ForEach(cm => { });
     }
 
+    /// <summary>
+    /// using menuManipulator allows me to create a right click feature that allows you to select a delete button in a menu
+    /// </summary>
+
     private IManipulator CharacterSettings(CharacterData character)
     {
         CharacterData targetChar = character;
@@ -326,14 +349,16 @@ internal partial class DialogueWindow
             );
         return contextualMenuManipulator;
     }
-
+    ///from the character setting you can call the deletion from the manipulator and delete the character from the data and from the window display
     private void DeleteCharacter(CharacterData targetChar)
     {
         _selectedScene.CharacterList.Remove(targetChar);
         RefreshCharacter();
     }
 
-
+/// <summary>
+/// checks what scene is selected and adds a new characterdata allowing the refresh to read new data that has been added as well as adding it the the viewList for characters
+/// </summary>
     private void AddCharacter()
     {
         if (_selectedScene == null) return;
@@ -347,7 +372,11 @@ internal partial class DialogueWindow
         _charListView.ScrollToItem(index);
     }
 
-
+/// <summary>
+/// when ever a condition is met the list will always be updated allowing for consistency with the use of the tool
+/// places this is called from are usually when character is updated or when new scene is selected
+/// checking if it should display anything is important as you dont want users to add a character to no scene this could break the tool
+/// </summary>
     private void RefreshCharacter()
     {
         if (_selectedScene == null) return;

@@ -17,7 +17,9 @@ namespace DialogueTool.Inspector
         }
 
         /// <summary>
-        /// 
+        /// use of a tuple to return two tpyes of string data back
+        /// this allows allows the line to be read
+        /// only check if there is a match with dialogue and will return values. this will break out of the loop as well. 
         /// </summary>
         /// <param name="data"></param>
         private static (string name, string conversation) NextLine(Scene data)
@@ -38,6 +40,9 @@ namespace DialogueTool.Inspector
             return (null, null);
         }
 
+        /// <summary>
+        /// checks what language is in the scene this will allow.
+        /// </summary>
         private static string GetLocalisatedText(List<LocalisedDialogueData> list,  string language)
         {
             if(list == null || list.Count == 0) return string.Empty;

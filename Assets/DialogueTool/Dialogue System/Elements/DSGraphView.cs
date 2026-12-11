@@ -24,9 +24,9 @@ internal class DSGraphView : GraphView
         onGraphVeiwChange();
     }
 
-    public string ActiveLanguage { get; private set;}
+    public string ActiveLanguage { get; private set; }
 
-
+    
     public override List<Port> GetCompatiblePorts(Port startPort, NodeAdapter nodeAdapter)
     {
         List<Port> compatiblePorts = new List<Port>();
@@ -40,6 +40,7 @@ internal class DSGraphView : GraphView
         return compatiblePorts;
     }
 
+    //sets up all the manipulators that allow you to interact with the graph view.
     private void AddManipulators()
     {
         SetupZoom(ContentZoomer.DefaultMinScale, ContentZoomer.DefaultMaxScale);
@@ -49,6 +50,10 @@ internal class DSGraphView : GraphView
         this.AddManipulator(new RectangleSelector());
     }
 
+    /// <summary>
+    /// when creating a node it checks with type of node it is allowing it to call either single or multichoice child scripts of dialogue node.
+    /// allowing for the correct node to be created.
+    /// </summary>
     public void CreateNode(DialogueData data)
     {
         DialogueNode node = data.Type == DialogueType.SingleChoice
@@ -60,6 +65,7 @@ internal class DSGraphView : GraphView
         AddElement(node);
     }
 
+    //minimap is just a feature that was added that could help navigate the tool
     private void AddMiniMap()
     {
         miniMap = new MiniMap()
@@ -70,13 +76,16 @@ internal class DSGraphView : GraphView
         Add(miniMap);
     }
 
+    //uses the style sheet
     private void AddStyle()
     {
         StyleSheet sheet = (StyleSheet)EditorGUIUtility.Load("DSGraphViewStyle.uss");
         styleSheets.Add(sheet);
     }
 
-
+    /// <summary>
+    /// create a grid background
+    /// </summary>
     private void AddGridBackground()
     {
         GridBackground gridBackground = new GridBackground();
@@ -84,6 +93,11 @@ internal class DSGraphView : GraphView
         Insert(0, gridBackground);
     }
 
+    /// <summary>
+    /// updates the visual style of the minimap
+    /// this could of been added to the USS.
+    /// 
+    /// </summary>
     private void AddMiniMapStyles()
     {
         StyleColor backgroundColor = new StyleColor(new Color32(29, 29, 30, 255));
@@ -95,11 +109,17 @@ internal class DSGraphView : GraphView
         miniMap.style.borderRightColor = borderColour;
     }
 
+    //stores the current scene from windows class. 
     public void SetSceneData(Scene selectedScene)
     {
         CurrentScene = selectedScene;
     }
 
+    /// <summary>
+    /// updates the graph view when certain things change.
+    /// connect Nodes, delete nodes and move nodes
+    /// all of these are then updated in the scene data and saved/setdirty
+    /// </summary>
     private void onGraphVeiwChange()
     {
         graphViewChanged = (changes) =>
@@ -146,24 +166,33 @@ internal class DSGraphView : GraphView
             return changes;
         };
     }
-    
 
+    /// <summary>
+    /// saves any changes useing set dirty.
+    /// </summary>
     public void SaveChanges()
     {
         if (CurrentScene != null)
             EditorUtility.SetDirty(CurrentScene);
     }
 
+    /// <summary>
+    /// deletes current scene and any elements that were displayed
+    /// </summary>
     public void ClearGraph()
     {
         CurrentScene = null;
         DeleteElements(graphElements.ToList());
     }
 
+    /// <summary>
+    /// loads all the connections using Node IDs that are stored in each dialogue data list in scene,
+    /// this allows all nodes to be reconnected to the correct nodes in order.
+    /// </summary>
     public void LoadConnections()
     {
         List<DialogueNode> allNodes = nodes.ToList().OfType<DialogueNode>().ToList();
-        Dictionary<string, DialogueNode> nodeLookup = allNodes.ToDictionary(node =>  node.ID);
+        Dictionary<string, DialogueNode> nodeLookup = allNodes.ToDictionary(node => node.ID);
         foreach (DialogueNode node in allNodes)
         {
             foreach (Port outputPort in node.outputContainer.Children().OfType<Port>())
@@ -173,7 +202,7 @@ internal class DSGraphView : GraphView
                     if (nodeLookup.TryGetValue(choiceData.NodeId, out DialogueNode nextNode))
                     {
                         Port input = nextNode.inputContainer.Children().OfType<Port>().FirstOrDefault();
- 
+
 
                         if (input != null)
                         {
@@ -185,8 +214,11 @@ internal class DSGraphView : GraphView
             }
         }
     }
-    
 
+    /// <summary>
+    /// updates the active language.
+    ///then for each graph element [node] it will update the selected language 
+    /// </summary>
     public void SwitchLanguage(string languageKey)
     {
         ActiveLanguage = languageKey;
@@ -201,11 +233,15 @@ internal class DSGraphView : GraphView
 
     public Func<List<string>> GetLanguagesCallback;
 
+    /// <summary>
+    /// requesting a list of languages
+    /// and filters out every language besides all
+    /// </summary>
     public List<string> GetAllLanguages()
     {
         var languages = GetLanguagesCallback?.Invoke();
         if (languages == null) return new List<string>();
-        
+
         return languages.FindAll(lang => !string.IsNullOrWhiteSpace(lang) && lang != "All");
     }
 }

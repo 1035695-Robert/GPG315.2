@@ -10,6 +10,10 @@ namespace Dialogue_System.ElementUtility
 
     internal static class DialogueElementUtility
     {
+        /// <summary>
+        /// most of there elements are created based off indie wafflus videos as it simplifies the coding for creating new Elements
+        /// </summary>
+       
         public static Button CreateButton(string text, Action onClick = null)
         {
             Button button = new Button(onClick)
@@ -18,7 +22,7 @@ namespace Dialogue_System.ElementUtility
             };
             return button;
         }
-
+        
         public static Port CreatePort(this DialogueNode node, string portName = "",
             Orientation orientation = Orientation.Horizontal, Direction direction = Direction.Output,
             Port.Capacity capacity = Port.Capacity.Single)

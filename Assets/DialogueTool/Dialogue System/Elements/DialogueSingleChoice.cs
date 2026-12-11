@@ -7,6 +7,9 @@ using UnityEngine;
 
 internal class DialogueSingleChoice : DialogueNode
 {
+    /// <summary>
+    /// sets the type to singlechoice and creates a choice data for the dialogue node 
+    /// </summary>
     public override void Initialize(DialogueData data, DSGraphView graphView)
     {
         base.Initialize(data, graphView);
@@ -22,7 +25,9 @@ internal class DialogueSingleChoice : DialogueNode
             Choices.Add(saveData);
         }
     }
-
+/// <summary>
+/// draws base function and creates a singular outport port that can be connected to input port
+/// </summary>
     public override void Draw()
     {
         base.Draw();

@@ -25,17 +25,22 @@ internal partial class DialogueWindow : EditorWindow
 
     private DSGraphView _graphView;
 
-    [FormerlySerializedAs("masterDialogueObject")] [SerializeField] private MasterDialogueData masterDialogueDataObject;
+    [FormerlySerializedAs("masterDialogueObject")] [SerializeField]
+    private MasterDialogueData masterDialogueDataObject;
+
     private SerializedObject _serializedObject;
 
     private Scene _selectedScene;
 
 
+    /// when asset is open it finds the Main Data for that object and opens up the Window 
+    /// Sets scene Dirty (Saves Data) allowing the window to be closed and opened and restores data 
+    ///
     [OnOpenAsset]
     public static bool OnOpenAsset(int instanceID, int line)
     {
         MasterDialogueData asset = EditorUtility.InstanceIDToObject(instanceID) as MasterDialogueData;
-        
+
         if (asset is MasterDialogueData dialogue)
         {
             var window = GetWindow<DialogueWindow>("Dialogue");
@@ -48,7 +53,8 @@ internal partial class DialogueWindow : EditorWindow
 
         return false;
     }
-    
+
+    //sets the main asset data as a variable and then Building out the Items to add to the lists
     private void ShowWindow(MasterDialogueData asset)
     {
         masterDialogueDataObject = asset;
@@ -60,12 +66,15 @@ internal partial class DialogueWindow : EditorWindow
             _sceneListView.itemsSource = masterDialogueDataObject.sceneData;
             _sceneListView.RefreshItems();
         }
-        
+
         DisplayLanguages();
         SelectLanguage();
     }
 
-
+    ///the starting point after the data is loaded
+    ///it sets up the style sheet to call the USS instead of adding style to every element
+    /// the use of split panel view allows me to slice up the window into thirds
+    /// after the columns are set up it will start generating the toolbar and each column.
     public void CreateGUI()
     {
         StyleSheet sheet = (StyleSheet)EditorGUIUtility.Load("DialogueUIVisualElements.uss");
@@ -89,6 +98,8 @@ internal partial class DialogueWindow : EditorWindow
         CreateColumns();
     }
 
+
+    //this just sets up and calls all functions within the language partial script
     private void CreateToolBar()
     {
         _tools = new Toolbar();
@@ -99,6 +110,10 @@ internal partial class DialogueWindow : EditorWindow
         CreateSaveButton();
     }
 
+    /// <summary>
+    /// the save button was originally going to allow users to press save and it would save the data to either json files or to the scriptable object
+    ///but wasnt implemented due to time constraint this was left in as it could be implemented later on.
+    /// </summary>
     private void CreateSaveButton()
     {
         var saveButton = new ToolbarButton
@@ -115,7 +130,11 @@ internal partial class DialogueWindow : EditorWindow
         _tools.Add(saveButton);
     }
 
-
+/// <summary>
+/// creating to columns call functions within their designated partial classes allowing this to be more organised with coding
+/// creates the visual element for each columm allows the other elements be connected easily before being added to twopanesplitview
+/// right splitview is added to left split view giving the 3 column effect. with the rest of lists be added in addition to the graph view.
+/// </summary>
     private void CreateColumns()
     {
         _sceneColumn = new VisualElement { style = { minWidth = 150, flexGrow = 1 } };
